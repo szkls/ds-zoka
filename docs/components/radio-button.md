@@ -36,7 +36,7 @@ Use the Radio button when the user must pick exactly one option among a small se
 
 For several choices at once, or a single standalone option, use the Checkbox. For more than 7 options, or when the screen has no room for the whole list, use the Select.
 
-## Layout
+## Orientation
 
 - **Vertical by default** — One option per line: the list is easy to scan, the labels align and a description fits under each option.
 - **Horizontal for 2 or 3 short options** — Only when the labels are one or two words and the whole group stays on one line.

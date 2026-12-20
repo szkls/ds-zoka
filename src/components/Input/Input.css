@@ -20,9 +20,10 @@
   --_border: var(--zk-border-neutral-soft);
   display: flex; align-items: center; height: var(--zk-size-xl); width: 100%;
   border-radius: var(--zk-radius-md); background: var(--zk-background-neutral-extra-subtle);
-  box-shadow: inset 0 0 0 var(--zk-border-xs) var(--_border);
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
+/* the field border is drawn on top of the addons, as the Figma stroke is (otherwise the addon backgrounds hide it) */
+.zk-input__field::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--zk-border-xs) var(--_border); pointer-events: none; }
 .zk-input__content { display: flex; align-items: center; gap: var(--zk-gap-sm); flex: 1 1 auto; min-width: 0; height: 100%; padding: 0 var(--zk-padding-md); }
 .zk-input__icon { color: var(--zk-icon-neutral-soft); }
 .zk-input__control { flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; outline: none; font-size: var(--zk-font-size-sm); line-height: var(--zk-font-line-height-sm); font-weight: var(--zk-font-weight-normal); color: var(--zk-text-neutral-strongest); }
@@ -34,18 +35,21 @@
 .zk-input__toggle:focus-visible { outline: none; box-shadow: var(--zk-focus-ring-neutral); }
 .zk-input__addon { display: inline-flex; align-items: center; gap: var(--zk-gap-2xs); height: 100%; padding: 0 var(--zk-padding-md); background: var(--zk-background-neutral-subtlest); color: var(--zk-text-neutral-base); font-size: var(--zk-font-size-sm); line-height: var(--zk-font-line-height-sm); white-space: nowrap; border: 0; }
 .zk-input__addon .zk-icon { color: var(--zk-icon-neutral-base); }
-.zk-input__addon--leading { box-shadow: inset calc(-1 * var(--zk-border-xs)) 0 0 0 var(--zk-border-neutral-soft); }
-.zk-input__addon--trailing { box-shadow: inset var(--zk-border-xs) 0 0 0 var(--zk-border-neutral-soft); }
+/* the addon divider follows the field border in every state (Figma: Country, Prefix, Currency select, Copy) */
+.zk-input__addon--leading { box-shadow: inset calc(-1 * var(--zk-border-xs)) 0 0 0 var(--_border); }
+.zk-input__addon--trailing { box-shadow: inset var(--zk-border-xs) 0 0 0 var(--_border); }
 .zk-input[data-type="phone"] .zk-input__addon--leading { background: var(--zk-background-neutral-extra-subtle); }
 .zk-input__copy { cursor: pointer; }
-.zk-input__copy:focus-visible { outline: none; box-shadow: inset var(--zk-border-xs) 0 0 0 var(--zk-border-neutral-soft), var(--zk-focus-ring-neutral); }
+.zk-input__copy:focus-visible { outline: none; box-shadow: inset var(--zk-border-xs) 0 0 0 var(--_border), var(--zk-focus-ring-neutral); }
 /* states */
 .zk-input__field:hover { background: var(--zk-background-neutral-subtlest); }
-.zk-input__field:focus-within { --_border: var(--zk-border-neutral-strongest); background: var(--zk-background-neutral-extra-subtle); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--_border), var(--zk-focus-ring-neutral); }
+.zk-input__field:focus-within { --_border: var(--zk-border-neutral-strongest); background: var(--zk-background-neutral-extra-subtle); box-shadow: var(--zk-focus-ring-neutral); }
 .zk-input__field:focus-within .zk-input__icon, .zk-input__control:not(:placeholder-shown) ~ .zk-input__icon { color: var(--zk-icon-neutral-strongest); }
 .zk-input__content:has(.zk-input__control:not(:placeholder-shown)) .zk-input__icon, .zk-input__field:focus-within .zk-input__icon { color: var(--zk-icon-neutral-strongest); }
 .zk-input[data-status="error"] .zk-input__field { --_border: var(--zk-border-system-error-base); }
-.zk-input[data-status="error"] .zk-input__field:focus-within { box-shadow: inset 0 0 0 var(--zk-border-xs) var(--_border), var(--zk-focus-ring-error); }
-.zk-input[data-disabled] .zk-input__field { background: var(--zk-background-neutral-subtlest); box-shadow: none; }
+.zk-input[data-status="error"] .zk-input__field:focus-within { box-shadow: var(--zk-focus-ring-error); }
+.zk-input[data-disabled] .zk-input__field { --_border: var(--zk-border-neutral-subtler); background: var(--zk-background-neutral-subtlest); box-shadow: none; }
+.zk-input[data-disabled] .zk-input__field::after { box-shadow: none; }
+.zk-input[data-disabled] .zk-input__shortcut { box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-neutral-subtlest); }
 .zk-input[data-disabled] .zk-input__icon { color: var(--zk-icon-neutral-subtlest); }
 .zk-input[data-disabled] .zk-input__control, .zk-input[data-disabled] .zk-input__control::placeholder { color: var(--zk-text-neutral-subtler); }

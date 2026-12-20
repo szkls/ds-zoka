@@ -7337,7 +7337,7 @@
     "type": null,
     "css": "--zk-border-neutral-soft",
     "values": [
-     "{colors/neutral/400}",
+     "{colors/neutral/300}",
      "{colors/neutral/600}"
     ]
    },

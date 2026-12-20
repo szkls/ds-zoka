@@ -37,7 +37,7 @@ Use the Checkbox when the user can select several options in a list, or to turn 
 
 When exactly one option must be chosen, use the Radio button for 2 to 7 options, or the Select beyond. A setting that applies immediately, without a form to submit, calls for a switch, which this library does not have yet.
 
-## Layout
+## Orientation
 
 - **Vertical by default** — One option per line: the list is easy to scan, each box sits next to its own label and a description fits under each option.
 - **Horizontal for 2 or 3 short options** — Only when the labels are one or two words and the whole group stays on one line.
