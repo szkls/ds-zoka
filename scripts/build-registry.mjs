@@ -74,7 +74,11 @@ for (const c of components) {
   if (u) {
     const ut = u.utilisation;
     md.push('## When to use', '', ...ut['When to use'].flatMap((p) => [p, '']));
-    if (ut.Layout?.length) { md.push('## Layout', ''); for (const [t, d] of ut.Layout) md.push(`- **${t}** — ${d}`); md.push(''); }
+    // Layout sections in the order of the Figma board ("Layout", or "Orientation" on Checkbox and Radio button)
+    for (const [title, rows] of Object.entries(ut)) {
+      if (title === 'When to use' || title === 'Do and don’t' || !rows?.length) continue;
+      md.push(`## ${title}`, ''); for (const [t, d] of rows) md.push(`- **${t}** — ${d}`); md.push('');
+    }
     const dd = ut['Do and don’t'] ?? [];
     if (dd.length) { md.push('## Do and don’t', '', '| Do | Don’t |', '|---|---|'); for (const p of dd) md.push(`| **${p.do}** — ${p.doText} | **${p.dont}** — ${p.dontText} |`); md.push(''); }
     if (u.notes?.length) { md.push('## Notes (from the Figma design-token board)', '', '| Topic | Observation | Why | Next step |', '|---|---|---|---|'); for (const r of u.notes) md.push(`| ${r.map((x) => x.replace(/\|/g, '\\|')).join(' | ')} |`); md.push(''); }

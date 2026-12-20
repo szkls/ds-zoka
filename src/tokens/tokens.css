@@ -1054,7 +1054,7 @@
   --zk-icon-system-success-base: var(--zk-colors-green-600);
   --zk-icon-system-warning-base: var(--zk-colors-amber-600);
   --zk-icon-system-information-base: var(--zk-colors-azure-600);
-  --zk-border-neutral-soft: var(--zk-colors-neutral-400);
+  --zk-border-neutral-soft: var(--zk-colors-neutral-300);
   --zk-border-brand-base: var(--zk-brand-color-bold);
   --zk-border-system-error-base: var(--zk-colors-red-500);
   --zk-border-system-success-base: var(--zk-colors-green-500);
