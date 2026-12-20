@@ -1,4 +1,4 @@
-/* RV Design — base reset. Tokens come from ../tokens/tokens.css (generated). */
+/* ds-zoka — base reset. Tokens come from ../tokens/tokens.css (generated). */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {

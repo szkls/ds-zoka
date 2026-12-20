@@ -1,6 +1,6 @@
-# RV Design
+# ds-zoka
 
-React + TypeScript design system mirrored **1:1 from the Figma file "DS - Test"**: design tokens (colour, typography, layout, effects, with Light/Dark × Boreal/Sylva × Desktop/Mobile modes), 14 components with every Figma variant and state, the icon set, and the usage guidelines written on the Figma documentation boards.
+React + TypeScript design system mirrored **1:1 from the Figma file "Marque blanche - Multibrand"**: design tokens (colour, typography, layout, effects, with Light/Dark × Boreal/Sylva × Desktop/Mobile modes), 14 components with every Figma variant and state, the icon set, and the usage guidelines written on the Figma documentation boards.
 
 Built so that an agent (see `AGENTS.md` and `registry.json`) can pick components and guidelines to assemble screens.
 
@@ -15,7 +15,7 @@ npm run build      # typecheck + production build (regenerates tokens, icons, re
 Use in an app:
 
 ```tsx
-import 'rv-design/src/styles/index.css';
+import 'ds-zoka/src/styles/index.css';
 import { Button, Input, Alert } from 'ds-zoka';
 
 <html data-theme="light" data-brand="boreal" data-device="desktop">

@@ -32,7 +32,7 @@ export function Demo() {
   return (
     <div className="demo">
       <Banner title="Scheduled maintenance" description="The service will be unavailable on Sunday from 2 to 4 am." status="information" action={{ label: 'See status page' }} onClose={() => {}} />
-      <Header brand="RV Design" navigation={nav} navigationValue={tab} onNavigate={setTab} avatarInitials="CL" userName="Camille Leroy" />
+      <Header brand="Brand" navigation={nav} navigationValue={tab} onNavigate={setTab} avatarInitials="CL" userName="Camille Leroy" />
       <main className="demo-main">
         <div className="demo-toolbar">
           <Tabs type="segmented" size="sm" items={[{ id: 'light', label: 'Light', icon: 'Sun' }, { id: 'dark', label: 'Dark', icon: 'Moon' }]} value={theme} onChange={(v) => setTheme(v as 'light' | 'dark')} label="Theme" />
@@ -40,7 +40,7 @@ export function Demo() {
           <Tabs type="segmented" size="sm" items={[{ id: 'desktop', label: 'Desktop', icon: 'Layout' }, { id: 'mobile', label: 'Mobile', icon: 'Phone' }]} value={device} onChange={(v) => setDevice(v as 'desktop' | 'mobile')} label="Device" />
         </div>
         <Breadcrumb items={[{ label: 'Home', href: '#' }, { label: 'Section', href: '#' }, { label: 'Subsection', href: '#' }, { label: 'Details', href: '#' }, { label: 'Current page' }]} />
-        <h1 className="demo-h1">RV Design — components</h1>
+        <h1 className="demo-h1">ds-zoka — components</h1>
 
         <Section title="Button">
           {(['brand', 'destructive'] as const).map((t) => (
@@ -157,8 +157,8 @@ export function Demo() {
         </Section>
 
         <Section title="Header">
-          <Row><div className="demo-frame"><Header device="desktop" brand="RV Design" navigation={nav} navigationValue="overview" avatarInitials="CL" /></div></Row>
-          <Row><div className="demo-frame demo-frame--mobile"><Header device="mobile" brand="RV Design" avatarInitials="CL" /></div></Row>
+          <Row><div className="demo-frame"><Header device="desktop" brand="Brand" navigation={nav} navigationValue="overview" avatarInitials="CL" /></div></Row>
+          <Row><div className="demo-frame demo-frame--mobile"><Header device="mobile" brand="Brand" avatarInitials="CL" /></div></Row>
         </Section>
       </main>
     </div>

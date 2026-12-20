@@ -1,6 +1,6 @@
 {
-  "name": "RV Design",
-  "source": "Figma \"DS - Test\" (fileKey tYFo6T4m7rMz10ugzm5Y1h)",
+  "name": "ds-zoka",
+  "source": "Figma \"Marque blanche - Multibrand\" (fileKey tYFo6T4m7rMz10ugzm5Y1h)",
   "entry": "src/index.ts",
   "styles": "src/styles/index.css",
   "tokens": {
@@ -417,7 +417,7 @@
         "userName": "string",
         "onProfile": "() => void"
       },
-      "example": "<Header brand=\"RV Design\" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials=\"CL\" userName=\"Camille Leroy\" />",
+      "example": "<Header brand=\"Brand\" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials=\"CL\" userName=\"Camille Leroy\" />",
       "whenToUse": null,
       "note": "Mirrors the Figma `device` variable: html[data-device=\"mobile\"] switches to the mobile composition (breakpoint 768 px decided with the designer; apply it in the app)."
     }
