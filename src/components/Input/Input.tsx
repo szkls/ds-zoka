@@ -24,7 +24,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   icon?: IconName | null;
   /** Figma `show-info` — trailing Info icon inside the field */
   info?: boolean;
-  /** phone: country code shown in the leading addon (default "US") */
+  /** phone: country code shown in the leading addon (default "+1", as in Figma) */
   countryCode?: string;
   /** website: prefix text (default "https://") */
   prefix?: string;
@@ -44,7 +44,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
  * States: placeholder / hover / focus (focus-ring/neutral, border strongest) / filled / disabled; status error.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { type = 'basic', label, required, optional, labelInfo, hint, status = 'default', icon, info, countryCode = 'US', prefix = 'https://', currencySymbol = '$', currencyCode = 'USD', shortcut = '⌘K', onCopy, fullWidth, className, id, disabled, placeholder, ...rest },
+  { type = 'basic', label, required, optional, labelInfo, hint, status = 'default', icon, info, countryCode = '+1', prefix = 'https://', currencySymbol = '$', currencyCode = 'USD', shortcut = '⌘K', onCopy, fullWidth, className, id, disabled, placeholder, ...rest },
   ref,
 ) {
   const autoId = useId();
