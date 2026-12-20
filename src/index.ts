@@ -1,4 +1,4 @@
-// RV Design — public entry. Import './styles/index.css' once in your app (tokens + base), then the components.
+// ds-zoka — public entry. Import './styles/index.css' once in your app (tokens + base), then the components.
 export { Icon, type IconProps, type IconName, type SizeToken } from './icons/Icon';
 export { iconNames } from './icons/paths';
 export { Button, type ButtonProps, type ButtonType, type ButtonStyle, type ButtonSize } from './components/Button/Button';

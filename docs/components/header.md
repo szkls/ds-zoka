@@ -29,7 +29,7 @@ import { Header } from 'ds-zoka'
 ## Example
 
 ```tsx
-<Header brand="RV Design" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials="CL" userName="Camille Leroy" />
+<Header brand="Brand" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials="CL" userName="Camille Leroy" />
 ```
 
 > Mirrors the Figma `device` variable: html[data-device="mobile"] switches to the mobile composition (breakpoint 768 px decided with the designer; apply it in the app).

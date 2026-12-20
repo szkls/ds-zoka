@@ -1,6 +1,6 @@
-# AGENTS.md — how to build screens with RV Design
+# AGENTS.md — how to build screens with ds-zoka
 
-This repository is the code twin of the Figma file **"DS - Test"** (white-label design system). Everything here is derived from Figma and must stay 1:1 with it: tokens, component anatomy, states, and usage rules. An agent building a screen should **compose the existing components** and never restyle them.
+This repository is the code twin of the Figma file **"Marque blanche - Multibrand"** (white-label design system). Everything here is derived from Figma and must stay 1:1 with it: tokens, component anatomy, states, and usage rules. An agent building a screen should **compose the existing components** and never restyle them.
 
 ## 1. Where things are
 
@@ -18,7 +18,7 @@ This repository is the code twin of the Figma file **"DS - Test"** (white-label 
 ## 2. Set up a page
 
 ```tsx
-import 'rv-design/src/styles/index.css';   // tokens + base, once
+import 'ds-zoka/src/styles/index.css';   // tokens + base, once
 ```
 ```html
 <html data-theme="light" data-brand="boreal" data-device="desktop">

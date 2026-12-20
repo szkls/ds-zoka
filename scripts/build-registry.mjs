@@ -53,13 +53,13 @@ const components = [
     note: 'First draft in Figma (page ↳ Tabs has no Documentation section yet). Render the matching panel yourself with role="tabpanel".' },
   { name: 'Header', figma: 'Header', page: '↳ Header', spec: 'header.json', exports: ['Header'], import: "import { Header } from 'ds-zoka'",
     props: { device: '"desktop" | "mobile" (omit to follow html[data-device])', brand: 'ReactNode = "Brand"', logoIcon: 'IconName = "Hexagon"', navigation: 'TabItem[] (desktop)', navigationValue: 'string', onNavigate: '(id) => void', onSearch: '() => void', onNotifications: '() => void', onMenu: '() => void (mobile burger)', avatarSrc: 'string', avatarInitials: 'string', userName: 'string', onProfile: '() => void' },
-    example: `<Header brand="RV Design" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials="CL" userName="Camille Leroy" />`,
+    example: `<Header brand="Brand" navigation={nav} navigationValue={page} onNavigate={go} avatarInitials="CL" userName="Camille Leroy" />`,
     note: 'Mirrors the Figma `device` variable: html[data-device="mobile"] switches to the mobile composition (breakpoint 768 px decided with the designer; apply it in the app).' },
 ];
 
 mkdirSync(resolve(root, 'docs/components'), { recursive: true });
 const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
-const registry = { name: 'RV Design', source: 'Figma "DS - Test" (fileKey tYFo6T4m7rMz10ugzm5Y1h)', entry: 'src/index.ts', styles: 'src/styles/index.css', tokens: { css: 'src/tokens/tokens.css', json: 'src/tokens/resolved.json', modes: { theme: ['light', 'dark'], brand: ['boreal', 'sylva'], device: ['desktop', 'mobile'] }, attributes: 'html[data-theme] html[data-brand] html[data-device]' }, icons: { component: 'Icon', names: 'src/icons/paths.ts (iconNames)' }, components: [] };
+const registry = { name: 'ds-zoka', source: 'Figma "Marque blanche - Multibrand" (fileKey tYFo6T4m7rMz10ugzm5Y1h)', entry: 'src/index.ts', styles: 'src/styles/index.css', tokens: { css: 'src/tokens/tokens.css', json: 'src/tokens/resolved.json', modes: { theme: ['light', 'dark'], brand: ['boreal', 'sylva'], device: ['desktop', 'mobile'] }, attributes: 'html[data-theme] html[data-brand] html[data-device]' }, icons: { component: 'Icon', names: 'src/icons/paths.ts (iconNames)' }, components: [] };
 
 for (const c of components) {
   const u = usage[c.name] ?? usage[c.figma];
