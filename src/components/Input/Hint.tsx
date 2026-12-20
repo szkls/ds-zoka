@@ -13,9 +13,9 @@ export interface HintProps extends HTMLAttributes<HTMLDivElement> {
 /** Hint — Figma "Hint" (page ↳ Text input): xs/regular; 12 px stroke icon in the text colour (Info, WarningCircle on error). */
 export function Hint({ children, status = 'default', showIcon = true, className, ...rest }: HintProps) {
   return (
-    <div className={['rv-hint', className ?? ''].join(' ').trim()} data-status={status} {...rest}>
-      {showIcon && <Icon name={status === 'error' ? 'WarningCircle' : 'Info'} size={12} strokeWidth={1.2} className="rv-hint__icon" />}
-      <span className="rv-hint__text">{children}</span>
+    <div className={['zk-hint', className ?? ''].join(' ').trim()} data-status={status} {...rest}>
+      {showIcon && <Icon name={status === 'error' ? 'WarningCircle' : 'Info'} size={12} strokeWidth={1.2} className="zk-hint__icon" />}
+      <span className="zk-hint__text">{children}</span>
     </div>
   );
 }

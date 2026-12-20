@@ -65,13 +65,13 @@ export function Select({ label, required, optional, labelInfo, hint, status = 'd
   };
 
   return (
-    <div ref={rootRef} className={['rv-select', fullWidth ? 'rv-select--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-disabled={disabled || undefined} data-open={open || undefined}>
+    <div ref={rootRef} className={['zk-select', fullWidth ? 'zk-select--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-disabled={disabled || undefined} data-open={open || undefined}>
       {label && <Label htmlFor={fieldId} required={required} optional={optional} info={labelInfo} disabled={disabled}>{label}</Label>}
-      <div className="rv-select__wrap">
+      <div className="zk-select__wrap">
         <button
           type="button"
           id={fieldId}
-          className="rv-select__field"
+          className="zk-select__field"
           role="combobox"
           aria-expanded={open}
           aria-haspopup="listbox"
@@ -81,13 +81,13 @@ export function Select({ label, required, optional, labelInfo, hint, status = 'd
           onClick={() => setOpen((v) => !v)}
           onKeyDown={onKey}
         >
-          {icon && <Icon name={icon} size="3xs" className="rv-select__icon" />}
-          <span className="rv-select__value">{selected ? selected.label : placeholder}</span>
-          <Icon name={open ? 'CaretUp' : 'CaretDown'} size="3xs" className="rv-select__chevron" />
+          {icon && <Icon name={icon} size="3xs" className="zk-select__icon" />}
+          <span className="zk-select__value">{selected ? selected.label : placeholder}</span>
+          <Icon name={open ? 'CaretUp' : 'CaretDown'} size="3xs" className="zk-select__chevron" />
         </button>
         {name && <input type="hidden" name={name} value={current ?? ''} />}
         {open && (
-          <Dropdown size="md" className="rv-select__panel" role="listbox" aria-labelledby={fieldId}>
+          <Dropdown size="md" className="zk-select__panel" role="listbox" aria-labelledby={fieldId}>
             {options.map((o, i) => (
               <DropdownItem
                 key={o.value}
@@ -100,7 +100,7 @@ export function Select({ label, required, optional, labelInfo, hint, status = 'd
                 size="md"
                 selected={o.value === current}
                 disabled={o.disabled}
-                className={i === active ? 'rv-dropdown-item--active' : undefined}
+                className={i === active ? 'zk-dropdown-item--active' : undefined}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(o)}
               />

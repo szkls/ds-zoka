@@ -18,11 +18,11 @@ export interface AvatarUserProps extends HTMLAttributes<HTMLSpanElement> {
 export function AvatarUser({ name, detail, size = 'sm', src, initials, status, className, ...rest }: AvatarUserProps) {
   const avatarSize = { sm: 'sm', md: 'md', lg: 'lg' } as const;
   return (
-    <span className={['rv-avatar-user', className ?? ''].join(' ').trim()} data-size={size} {...rest}>
+    <span className={['zk-avatar-user', className ?? ''].join(' ').trim()} data-size={size} {...rest}>
       <Avatar type={src ? 'image' : 'initials'} src={src} initials={initials ?? (typeof name === 'string' ? name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase() : 'CL')} size={avatarSize[size]} status={status} alt={typeof name === 'string' ? name : undefined} />
-      <span className="rv-avatar-user__text">
-        <span className="rv-avatar-user__name">{name}</span>
-        {detail && <span className="rv-avatar-user__detail">{detail}</span>}
+      <span className="zk-avatar-user__text">
+        <span className="zk-avatar-user__name">{name}</span>
+        {detail && <span className="zk-avatar-user__detail">{detail}</span>}
       </span>
     </span>
   );

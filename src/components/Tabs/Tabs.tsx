@@ -48,7 +48,7 @@ export function Tabs({ items, type = 'line', size = 'sm', value, defaultValue, o
     if (next >= 0) { e.preventDefault(); select(enabled[next].id); (document.getElementById(`${baseId}-${enabled[next].id}`) as HTMLButtonElement | null)?.focus(); }
   };
   return (
-    <div className={['rv-tabs', className ?? ''].join(' ').trim()} data-type={type} data-size={size} role="tablist" aria-label={label} {...rest}>
+    <div className={['zk-tabs', className ?? ''].join(' ').trim()} data-type={type} data-size={size} role="tablist" aria-label={label} {...rest}>
       {items.map((t, i) => {
         const selected = t.id === current;
         return (
@@ -60,20 +60,20 @@ export function Tabs({ items, type = 'line', size = 'sm', value, defaultValue, o
             aria-selected={selected}
             aria-controls={`${baseId}-${t.id}-panel`}
             tabIndex={selected ? 0 : -1}
-            className="rv-tab"
+            className="zk-tab"
             data-selected={selected || undefined}
             disabled={t.disabled}
             onClick={() => select(t.id)}
             onKeyDown={(e) => onKey(e, i)}
           >
-            {t.icon !== null && <Icon name={t.icon ?? 'SquaresFour'} size="3xs" weight="medium" className="rv-tab__icon" />}
-            <span className="rv-tab__label">{t.label}</span>
+            {t.icon !== null && <Icon name={t.icon ?? 'SquaresFour'} size="3xs" weight="medium" className="zk-tab__icon" />}
+            <span className="zk-tab__label">{t.label}</span>
             {t.badge && <Badge label={t.badge} status="information" size="sm" showIcon={false} />}
-            {type === 'line' && <span className="rv-tab__indicator" aria-hidden="true" />}
+            {type === 'line' && <span className="zk-tab__indicator" aria-hidden="true" />}
           </button>
         );
       })}
-      {type === 'line' && <span className="rv-tabs__rule" aria-hidden="true" />}
+      {type === 'line' && <span className="zk-tabs__rule" aria-hidden="true" />}
     </div>
   );
 }

@@ -33,23 +33,23 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
  */
 export function Alert({ title, description, status = 'information', filled = true, showIcon = true, icon, actions, onClose, fullWidth, className, ...rest }: AlertProps) {
   return (
-    <div className={['rv-alert', fullWidth ? 'rv-alert--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-filled={filled} role={status === 'error' ? 'alert' : 'status'} {...rest}>
-      {showIcon && <Icon name={icon ?? statusIcon[status]} fill={!icon} size="2xs" weight="medium" className="rv-alert__icon" />}
-      <div className="rv-alert__content">
-        <div className="rv-alert__text">
-          <div className="rv-alert__title">{title}</div>
-          {description && <div className="rv-alert__description">{description}</div>}
+    <div className={['zk-alert', fullWidth ? 'zk-alert--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-filled={filled} role={status === 'error' ? 'alert' : 'status'} {...rest}>
+      {showIcon && <Icon name={icon ?? statusIcon[status]} fill={!icon} size="2xs" weight="medium" className="zk-alert__icon" />}
+      <div className="zk-alert__content">
+        <div className="zk-alert__text">
+          <div className="zk-alert__title">{title}</div>
+          {description && <div className="zk-alert__description">{description}</div>}
         </div>
         {actions && actions.length > 0 && (
-          <div className="rv-alert__actions">
+          <div className="zk-alert__actions">
             {actions.map((a) => (
-              <Button key={a.label} label={a.label} type="brand" variant="ghost" size="xs" className="rv-alert__action" onClick={a.onClick} />
+              <Button key={a.label} label={a.label} type="brand" variant="ghost" size="xs" className="zk-alert__action" onClick={a.onClick} />
             ))}
           </div>
         )}
       </div>
       {onClose && (
-        <button type="button" className="rv-alert__close" aria-label="Close" onClick={onClose}>
+        <button type="button" className="zk-alert__close" aria-label="Close" onClick={onClose}>
           <Icon name="X" size="3xs" weight="medium" />
         </button>
       )}

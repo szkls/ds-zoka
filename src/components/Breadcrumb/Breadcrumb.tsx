@@ -52,24 +52,24 @@ export function Breadcrumb({ items, showIcons = true, maxVisible = 4, renderLink
         <span>{item.label}</span>
       </>
     );
-    if (current) return <span className="rv-breadcrumb__item" data-current aria-current="page">{content}</span>;
-    const props = { className: 'rv-breadcrumb__item', href: item.href ?? '#', onClick: item.onClick ? (e: React.MouseEvent) => { if (!item.href) e.preventDefault(); item.onClick?.(); } : undefined, children: content };
+    if (current) return <span className="zk-breadcrumb__item" data-current aria-current="page">{content}</span>;
+    const props = { className: 'zk-breadcrumb__item', href: item.href ?? '#', onClick: item.onClick ? (e: React.MouseEvent) => { if (!item.href) e.preventDefault(); item.onClick?.(); } : undefined, children: content };
     return renderLink ? renderLink(item, props) : <a {...props} />;
   };
 
   return (
-    <nav aria-label="Breadcrumb" className={['rv-breadcrumb', className ?? ''].join(' ').trim()}>
-      <ol className="rv-breadcrumb__list">
+    <nav aria-label="Breadcrumb" className={['zk-breadcrumb', className ?? ''].join(' ').trim()}>
+      <ol className="zk-breadcrumb__list">
         {visible.map((v, i) => (
-          <li key={i} className="rv-breadcrumb__li" ref={v === 'ellipsis' ? ellipsisRef : undefined}>
-            {i > 0 && <Icon name="CaretRight" size="3xs" weight="medium" className="rv-breadcrumb__separator" />}
+          <li key={i} className="zk-breadcrumb__li" ref={v === 'ellipsis' ? ellipsisRef : undefined}>
+            {i > 0 && <Icon name="CaretRight" size="3xs" weight="medium" className="zk-breadcrumb__separator" />}
             {v === 'ellipsis' ? (
-              <span className="rv-breadcrumb__ellipsis-wrap">
-                <button type="button" className="rv-breadcrumb__ellipsis" aria-label="Show hidden levels" aria-expanded={open} data-open={open || undefined} onClick={() => setOpen((o) => !o)}>
+              <span className="zk-breadcrumb__ellipsis-wrap">
+                <button type="button" className="zk-breadcrumb__ellipsis" aria-label="Show hidden levels" aria-expanded={open} data-open={open || undefined} onClick={() => setOpen((o) => !o)}>
                   <Icon name="DotsThree" size="3xs" weight="medium" />
                 </button>
                 {open && (
-                  <Dropdown size="sm" className="rv-breadcrumb__menu">
+                  <Dropdown size="sm" className="zk-breadcrumb__menu">
                     {hidden.map((h, j) => (
                       <DropdownItem key={j} label={h.label} leading="none" size="sm" onClick={() => { setOpen(false); if (h.href) window.location.assign(h.href); h.onClick?.(); }} />
                     ))}

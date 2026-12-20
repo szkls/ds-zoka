@@ -1,8 +1,8 @@
 html, body, #root { min-height: 100%; }
-body { background: var(--rv-background-neutral-extra-subtle); }
+body { background: var(--zk-background-neutral-extra-subtle); }
 .form { display: flex; flex-direction: column; }
-.form > .rv-alert { margin-bottom: var(--rv-gap-2xl); }
-.form__message { max-width: var(--rv-container-lg); } /* free text: wider, capped at 512 */
-.form > .rv-alert { align-self: stretch; }
-[data-device="mobile"] .rv-page { max-width: 390px; margin: 0 auto; box-shadow: inset 0 0 0 var(--rv-border-xs) var(--rv-border-neutral-subtler); }
-.preview-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--rv-gap-sm); padding: var(--rv-padding-sm); padding-bottom: max(var(--rv-padding-sm), env(safe-area-inset-bottom, 0px)); background: var(--rv-background-neutral-extra-subtle); box-shadow: inset 0 var(--rv-border-xs) 0 0 var(--rv-border-neutral-subtler); }
+.form > .zk-alert { margin-bottom: var(--zk-gap-2xl); }
+.form__message { max-width: var(--zk-container-lg); } /* free text: wider, capped at 512 */
+.form > .zk-alert { align-self: stretch; }
+[data-device="mobile"] .zk-page { max-width: 390px; margin: 0 auto; box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-neutral-subtler); }
+.preview-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--zk-gap-sm); padding: var(--zk-padding-sm); padding-bottom: max(var(--zk-padding-sm), env(safe-area-inset-bottom, 0px)); background: var(--zk-background-neutral-extra-subtle); box-shadow: inset 0 var(--zk-border-xs) 0 0 var(--zk-border-neutral-subtler); }

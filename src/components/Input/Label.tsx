@@ -19,11 +19,11 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 /** Label — Figma "Label" (page ↳ Text input): sm/medium text/neutral/strongest, gap/2xs, * text/brand/base, (Optional) sm/regular text/neutral/soft. */
 export function Label({ children, required, optional, info, infoTitle, disabled, className, ...rest }: LabelProps) {
   return (
-    <label className={['rv-label', className ?? ''].join(' ').trim()} data-disabled={disabled || undefined} {...rest}>
-      <span className="rv-label__text">{children}</span>
-      {required && <span className="rv-label__required" aria-hidden="true">*</span>}
-      {optional && <span className="rv-label__optional">{typeof optional === 'string' ? optional : '(Optional)'}</span>}
-      {info && <Icon name="Info" fill size="3xs" className="rv-label__info" label={infoTitle} />}
+    <label className={['zk-label', className ?? ''].join(' ').trim()} data-disabled={disabled || undefined} {...rest}>
+      <span className="zk-label__text">{children}</span>
+      {required && <span className="zk-label__required" aria-hidden="true">*</span>}
+      {optional && <span className="zk-label__optional">{typeof optional === 'string' ? optional : '(Optional)'}</span>}
+      {info && <Icon name="Info" fill size="3xs" className="zk-label__info" label={infoTitle} />}
     </label>
   );
 }

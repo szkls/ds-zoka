@@ -25,9 +25,9 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({ label, status = 'information', size = 'sm', showIcon = true, icon, className, ...rest }: BadgeProps) {
   const iconName = icon ?? statusIcon[status];
   return (
-    <span className={['rv-badge', className ?? ''].join(' ').trim()} data-status={status} data-size={size} {...rest}>
+    <span className={['zk-badge', className ?? ''].join(' ').trim()} data-status={status} data-size={size} {...rest}>
       {showIcon && <Icon name={iconName} fill={!icon} size={size === 'lg' ? '3xs' : '4xs'} weight="medium" />}
-      <span className="rv-badge__label">{label}</span>
+      <span className="zk-badge__label">{label}</span>
     </span>
   );
 }

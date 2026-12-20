@@ -20,15 +20,15 @@ export interface PageProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
 
 export function Page({ header, breadcrumb, title, description, children, className, ...rest }: PageProps) {
   return (
-    <div className={['rv-page', className ?? ''].join(' ').trim()} {...rest}>
+    <div className={['zk-page', className ?? ''].join(' ').trim()} {...rest}>
       {header}
-      <div className="rv-page__body">
-        {breadcrumb && <div className="rv-page__breadcrumb">{breadcrumb}</div>}
-        <div className="rv-page__title">
-          <h1 className="rv-page__h1">{title}</h1>
-          {description && <p className="rv-page__description">{description}</p>}
+      <div className="zk-page__body">
+        {breadcrumb && <div className="zk-page__breadcrumb">{breadcrumb}</div>}
+        <div className="zk-page__title">
+          <h1 className="zk-page__h1">{title}</h1>
+          {description && <p className="zk-page__description">{description}</p>}
         </div>
-        <div className="rv-page__sections">{children}</div>
+        <div className="zk-page__sections">{children}</div>
       </div>
     </div>
   );
@@ -43,12 +43,12 @@ export interface PageSectionProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
 /** Section: lg/semi-bold title, sm/regular soft description, content 24 below. */
 export function PageSection({ title, description, children, className, ...rest }: PageSectionProps) {
   return (
-    <section className={['rv-section', className ?? ''].join(' ').trim()} {...rest}>
-      <div className="rv-section__head">
-        <h2 className="rv-section__h2">{title}</h2>
-        {description && <p className="rv-section__description">{description}</p>}
+    <section className={['zk-section', className ?? ''].join(' ').trim()} {...rest}>
+      <div className="zk-section__head">
+        <h2 className="zk-section__h2">{title}</h2>
+        {description && <p className="zk-section__description">{description}</p>}
       </div>
-      <div className="rv-section__content">{children}</div>
+      <div className="zk-section__content">{children}</div>
     </section>
   );
 }
@@ -56,9 +56,9 @@ export function PageSection({ title, description, children, className, ...rest }
 /** Sub-section (avoid when possible, prefer a new section): md/medium title, content 16 below. */
 export function PageSubsection({ title, children, className, ...rest }: Omit<PageSectionProps, 'description'>) {
   return (
-    <div className={['rv-subsection', className ?? ''].join(' ').trim()} {...rest}>
-      <h3 className="rv-subsection__h3">{title}</h3>
-      <div className="rv-subsection__content">{children}</div>
+    <div className={['zk-subsection', className ?? ''].join(' ').trim()} {...rest}>
+      <h3 className="zk-subsection__h3">{title}</h3>
+      <div className="zk-subsection__content">{children}</div>
     </div>
   );
 }

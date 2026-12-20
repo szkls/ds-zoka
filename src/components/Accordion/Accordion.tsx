@@ -28,14 +28,14 @@ export function Accordion({ heading, children, icon = 'Sun', open, defaultOpen =
   const id = useId();
   const toggle = () => { const next = !isOpen; setInternal(next); onOpenChange?.(next); };
   return (
-    <div className={['rv-accordion', className ?? ''].join(' ').trim()} data-open={isOpen || undefined} data-grouped={grouped || undefined} {...rest}>
-      <button type="button" className="rv-accordion__header" aria-expanded={isOpen} aria-controls={`${id}-panel`} id={`${id}-button`} onClick={toggle}>
-        {icon && <span className="rv-accordion__iconwrap"><Icon name={icon} size={14} strokeWidth={1.4} className="rv-accordion__icon" /></span>}
-        <span className="rv-accordion__texts">
-          <span className="rv-accordion__heading">{heading}</span>
-          {isOpen && <span className="rv-accordion__description" id={`${id}-panel`} role="region" aria-labelledby={`${id}-button`}>{children}</span>}
+    <div className={['zk-accordion', className ?? ''].join(' ').trim()} data-open={isOpen || undefined} data-grouped={grouped || undefined} {...rest}>
+      <button type="button" className="zk-accordion__header" aria-expanded={isOpen} aria-controls={`${id}-panel`} id={`${id}-button`} onClick={toggle}>
+        {icon && <span className="zk-accordion__iconwrap"><Icon name={icon} size={14} strokeWidth={1.4} className="zk-accordion__icon" /></span>}
+        <span className="zk-accordion__texts">
+          <span className="zk-accordion__heading">{heading}</span>
+          {isOpen && <span className="zk-accordion__description" id={`${id}-panel`} role="region" aria-labelledby={`${id}-button`}>{children}</span>}
         </span>
-        <span className="rv-accordion__indicatorwrap"><Icon name={isOpen ? 'Minus' : 'Plus'} size={14} strokeWidth={1.4} className="rv-accordion__indicator" /></span>
+        <span className="zk-accordion__indicatorwrap"><Icon name={isOpen ? 'Minus' : 'Plus'} size={14} strokeWidth={1.4} className="zk-accordion__indicator" /></span>
       </button>
     </div>
   );
@@ -44,7 +44,7 @@ export function Accordion({ heading, children, icon = 'Sun', open, defaultOpen =
 /** Accordion block — Figma "Accordion_block": vertical stack of grouped accordions, 400 px, extra-subtle, border, radius/lg, shadow/xs. */
 export function AccordionBlock({ children, className, fullWidth, ...rest }: HTMLAttributes<HTMLDivElement> & { fullWidth?: boolean }) {
   return (
-    <div className={['rv-accordion-block', fullWidth ? 'rv-accordion-block--full' : '', className ?? ''].join(' ').trim()} {...rest}>
+    <div className={['zk-accordion-block', fullWidth ? 'zk-accordion-block--full' : '', className ?? ''].join(' ').trim()} {...rest}>
       {children}
     </div>
   );

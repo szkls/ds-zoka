@@ -16,4 +16,4 @@ Validated with the designer on 2026-11-06. Code: `src/layout/Page.tsx` (`Page`, 
 
 Page padding: `padding/lg` top, `padding/3xl` sides (`padding/lg` on mobile), `padding/5xl` bottom. Content max width `container/5xl` (1024).
 
-Forms: fields are always stacked, one per line, never side by side (`.rv-form-fields`, 16 apart); each field keeps the width of the expected answer (320 by default, wider only for free text). In a full-page form the primary button is left-aligned under the fields with the secondary button to its right (`.rv-form-actions`).
+Forms: fields are always stacked, one per line, never side by side (`.zk-form-fields`, 16 apart); each field keeps the width of the expected answer (320 by default, wider only for free text). In a full-page form the primary button is left-aligned under the fields with the secondary button to its right (`.zk-form-actions`).

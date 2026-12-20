@@ -46,7 +46,7 @@ export const DropdownItem = forwardRef<HTMLButtonElement, DropdownItemProps>(fun
       type="button"
       role={leading === 'checkbox' ? 'menuitemcheckbox' : leading === 'radio' ? 'menuitemradio' : 'menuitem'}
       aria-checked={leading === 'checkbox' || leading === 'radio' ? !!selected : undefined}
-      className={['rv-dropdown-item', className ?? ''].join(' ').trim()}
+      className={['zk-dropdown-item', className ?? ''].join(' ').trim()}
       data-size={size}
       data-type={type}
       data-selected={selected || undefined}
@@ -55,29 +55,29 @@ export const DropdownItem = forwardRef<HTMLButtonElement, DropdownItemProps>(fun
       {...rest}
     >
       {leading !== 'none' && (
-        <span className="rv-dropdown-item__leading">
+        <span className="zk-dropdown-item__leading">
           {leading === 'icon' && <Icon name={icon} size={iconSize} weight={selected ? 'medium' : 'regular'} />}
           {leading === 'avatar' && <Avatar type={avatarSrc ? 'image' : 'initials'} src={avatarSrc} size="xs" initials="CL" />}
           {leading === 'checkbox' && (
-            <span className="rv-dropdown-item__box" data-checked={selected || undefined}>
+            <span className="zk-dropdown-item__box" data-checked={selected || undefined}>
               <Icon name="Check" size={10} strokeWidth={1.5} />
             </span>
           )}
           {leading === 'radio' && (
-            <span className="rv-dropdown-item__circle" data-checked={selected || undefined}>
+            <span className="zk-dropdown-item__circle" data-checked={selected || undefined}>
               <span />
             </span>
           )}
         </span>
       )}
-      <span className="rv-dropdown-item__text">
-        <span className="rv-dropdown-item__label">{label}</span>
-        {description && <span className="rv-dropdown-item__description">{description}</span>}
+      <span className="zk-dropdown-item__text">
+        <span className="zk-dropdown-item__label">{label}</span>
+        {description && <span className="zk-dropdown-item__description">{description}</span>}
       </span>
-      {shortcut && <span className="rv-dropdown-item__shortcut">{shortcut}</span>}
-      {badge && <Badge label={badge} status="information" size="sm" showIcon={false} className="rv-dropdown-item__badge" />}
-      {chevron && <Icon name="CaretRight" size="3xs" className="rv-dropdown-item__chevron" />}
-      {selected && (leading === 'none' || leading === 'icon' || leading === 'avatar') && <Icon name="Check" size="3xs" weight="medium" className="rv-dropdown-item__check" />}
+      {shortcut && <span className="zk-dropdown-item__shortcut">{shortcut}</span>}
+      {badge && <Badge label={badge} status="information" size="sm" showIcon={false} className="zk-dropdown-item__badge" />}
+      {chevron && <Icon name="CaretRight" size="3xs" className="zk-dropdown-item__chevron" />}
+      {selected && (leading === 'none' || leading === 'icon' || leading === 'avatar') && <Icon name="Check" size="3xs" weight="medium" className="zk-dropdown-item__check" />}
     </button>
   );
 });
@@ -85,20 +85,20 @@ export const DropdownItem = forwardRef<HTMLButtonElement, DropdownItemProps>(fun
 /* ── sub-components ─────────────────────────────────────────────── */
 /** _Dropdown section label — uppercase xs/medium text/neutral/soft, pad xs/sm */
 export function DropdownSectionLabel({ children }: { children: ReactNode }) {
-  return <div className="rv-dropdown__section-label" role="presentation">{children}</div>;
+  return <div className="zk-dropdown__section-label" role="presentation">{children}</div>;
 }
 /** _Dropdown divider — border/xs rule, pad 2xs/sm */
 export function DropdownDivider() {
-  return <div className="rv-dropdown__divider" role="separator"><span /></div>;
+  return <div className="zk-dropdown__divider" role="separator"><span /></div>;
 }
 /** _Dropdown search — search row at the top of long lists (7+ items) */
 export function DropdownSearch({ value, onChange, placeholder = 'Search…', onClear }: { value: string; onChange: (v: string) => void; placeholder?: string; onClear?: () => void }) {
   return (
-    <div className="rv-dropdown__search" data-state={value ? 'filled' : 'placeholder'}>
+    <div className="zk-dropdown__search" data-state={value ? 'filled' : 'placeholder'}>
       <Icon name="MagnifyingGlass" size="3xs" />
-      <input className="rv-dropdown__search-input" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} aria-label="Search" />
+      <input className="zk-dropdown__search-input" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} aria-label="Search" />
       {value && (
-        <button type="button" className="rv-dropdown__search-clear" aria-label="Clear" onClick={() => { onChange(''); onClear?.(); }}>
+        <button type="button" className="zk-dropdown__search-clear" aria-label="Clear" onClick={() => { onChange(''); onClear?.(); }}>
           <Icon name="X" size="3xs" />
         </button>
       )}
@@ -108,8 +108,8 @@ export function DropdownSearch({ value, onChange, placeholder = 'Search…', onC
 /** _Dropdown user — account-menu header: Avatar user md + optional Badge */
 export function DropdownUser({ name, detail, src, badge }: { name: string; detail?: string; src?: string; badge?: string }) {
   return (
-    <div className="rv-dropdown__user">
-      <AvatarUser name={name} detail={detail} src={src} size="md" className="rv-dropdown__user-avatar" />
+    <div className="zk-dropdown__user">
+      <AvatarUser name={name} detail={detail} src={src} size="md" className="zk-dropdown__user-avatar" />
       {badge && <Badge label={badge} status="success" size="sm" showIcon={false} />}
     </div>
   );
@@ -117,8 +117,8 @@ export function DropdownUser({ name, detail, src, badge }: { name: string; detai
 /** _Dropdown footer — type text (xs/regular) or button (brand stroke sm, full width) */
 export function DropdownFooter({ text, button }: { text?: ReactNode; button?: { label: string; icon?: IconName; onClick?: () => void } }) {
   return (
-    <div className="rv-dropdown__footer" data-type={button ? 'button' : 'text'}>
-      {button ? <Button label={button.label} type="brand" variant="stroke" size="sm" iconLeft={button.icon ?? 'Plus'} fullWidth onClick={button.onClick} /> : <span className="rv-dropdown__footer-text">{text}</span>}
+    <div className="zk-dropdown__footer" data-type={button ? 'button' : 'text'}>
+      {button ? <Button label={button.label} type="brand" variant="stroke" size="sm" iconLeft={button.icon ?? 'Plus'} fullWidth onClick={button.onClick} /> : <span className="zk-dropdown__footer-text">{text}</span>}
     </div>
   );
 }
@@ -142,7 +142,7 @@ export interface DropdownProps extends HTMLAttributes<HTMLDivElement> {
  */
 export function Dropdown({ size = 'sm', search, user, footer, children, className, ...rest }: DropdownProps) {
   return (
-    <div className={['rv-dropdown', className ?? ''].join(' ').trim()} data-size={size} role="menu" {...rest}>
+    <div className={['zk-dropdown', className ?? ''].join(' ').trim()} data-size={size} role="menu" {...rest}>
       {search}
       {user}
       {children}

@@ -1332,8 +1332,8 @@ export const tokenNames = {
 } as const;
 export const textStyles = ["xs/regular","xs/medium","xs/semi-bold","xs/bold","sm/regular","sm/medium","sm/semi-bold","sm/bold","md/regular","md/medium","md/semi-bold","md/bold","lg/regular","lg/medium","lg/semi-bold","lg/bold","xl/regular","xl/medium","xl/semi-bold","xl/bold","2xl/regular","2xl/medium","2xl/semi-bold","2xl/bold","3xl/regular","3xl/medium","3xl/semi-bold","3xl/bold","4xl/regular","4xl/medium","4xl/semi-bold","4xl/bold","5xl/regular","5xl/medium","5xl/semi-bold","5xl/bold","6xl/regular","6xl/medium","6xl/semi-bold","6xl/bold","7xl/regular","7xl/medium","7xl/semi-bold","7xl/bold","8xl/regular","8xl/medium","8xl/semi-bold","8xl/bold","9xl/regular","9xl/medium","9xl/semi-bold","9xl/bold","10xl/regular","10xl/medium","10xl/semi-bold","10xl/bold","11xl/regular","11xl/medium","11xl/semi-bold","11xl/bold"] as const;
 export const effectStyles = ["shadow/xs","shadow/sm","shadow/md","shadow/lg","shadow/xl","shadow/2xl","focus-ring/brand","focus-ring/neutral","focus-ring/error"] as const;
-/** Figma token name → CSS custom property, e.g. cssVar("background/brand/base") === "var(--rv-background-brand-base)" */
+/** Figma token name → CSS custom property, e.g. cssVar("background/brand/base") === "var(--zk-background-brand-base)" */
 export function cssVar(figmaName: string, collection: "3a" | "3c" | "3b" | "2a" | "1a" | "1b" | "1c" = "3a"): string {
   const prefix: Record<string, string> = { "1a": "", "1b": "type-", "1c": "layout-", "2a": "brand-", "3a": "", "3b": "font-", "3c": "" };
-  return `var(--rv-${prefix[collection]}${figmaName.replace(/\//g, "-")})`;
+  return `var(--zk-${prefix[collection]}${figmaName.replace(/\//g, "-")})`;
 }
