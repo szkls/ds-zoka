@@ -44,7 +44,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       type={htmlType}
-      className={['rv-button', fullWidth ? 'rv-button--full' : '', className ?? ''].join(' ').trim()}
+      className={['zk-button', fullWidth ? 'zk-button--full' : '', className ?? ''].join(' ').trim()}
       data-type={type}
       data-style={variant}
       data-size={size}
@@ -58,7 +58,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ) : (
         <>
           {iconLeft && <Icon name={iconLeft} size="3xs" weight="medium" />}
-          <span className="rv-button__label">{label}</span>
+          <span className="zk-button__label">{label}</span>
           {iconRight && <Icon name={iconRight} size="3xs" weight="medium" />}
         </>
       )}

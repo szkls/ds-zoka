@@ -1,17 +1,17 @@
 /* Breadcrumb — Figma "Breadcrumb", "_Breadcrumb item", "_Breadcrumb ellipsis" */
-.rv-breadcrumb { font-family: var(--rv-font-family-sans), system-ui, sans-serif; }
-.rv-breadcrumb__list { display: flex; align-items: center; gap: var(--rv-gap-2xs); margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
-.rv-breadcrumb__li { display: flex; align-items: center; gap: var(--rv-gap-2xs); }
-.rv-breadcrumb__separator { color: var(--rv-icon-neutral-subtler); }
-.rv-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--rv-gap-2xs); padding: 0 var(--rv-padding-3xs); border-radius: var(--rv-radius-sm); font-size: var(--rv-font-size-sm); line-height: var(--rv-font-line-height-sm); font-weight: var(--rv-font-weight-normal); color: var(--rv-text-neutral-soft); text-decoration: none; }
-.rv-breadcrumb__item .rv-icon { color: var(--rv-icon-neutral-soft); }
-a.rv-breadcrumb__item:hover { color: var(--rv-text-neutral-strongest); }
-a.rv-breadcrumb__item:hover .rv-icon { color: var(--rv-icon-neutral-strongest); }
-a.rv-breadcrumb__item:focus-visible { outline: none; background: var(--rv-background-neutral-extra-subtle); box-shadow: var(--rv-focus-ring-neutral); }
-.rv-breadcrumb__item[data-current] { font-weight: var(--rv-font-weight-medium); color: var(--rv-text-neutral-strongest); }
-.rv-breadcrumb__item[data-current] .rv-icon { color: var(--rv-icon-neutral-strongest); }
-.rv-breadcrumb__ellipsis-wrap { position: relative; display: inline-flex; }
-.rv-breadcrumb__ellipsis { display: inline-flex; padding: var(--rv-padding-3xs); border: 0; border-radius: var(--rv-radius-sm); background: transparent; color: var(--rv-icon-neutral-soft); cursor: pointer; }
-.rv-breadcrumb__ellipsis:hover, .rv-breadcrumb__ellipsis[data-open] { background: var(--rv-background-neutral-subtlest); color: var(--rv-icon-neutral-strongest); }
-.rv-breadcrumb__ellipsis:focus-visible { outline: none; background: var(--rv-background-neutral-extra-subtle); box-shadow: var(--rv-focus-ring-neutral); }
-.rv-breadcrumb__menu { position: absolute; top: calc(100% + var(--rv-gap-2xs)); left: 0; z-index: 10; }
+.zk-breadcrumb { font-family: var(--zk-font-family-sans), system-ui, sans-serif; }
+.zk-breadcrumb__list { display: flex; align-items: center; gap: var(--zk-gap-2xs); margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.zk-breadcrumb__li { display: flex; align-items: center; gap: var(--zk-gap-2xs); }
+.zk-breadcrumb__separator { color: var(--zk-icon-neutral-subtler); }
+.zk-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--zk-gap-2xs); padding: 0 var(--zk-padding-3xs); border-radius: var(--zk-radius-sm); font-size: var(--zk-font-size-sm); line-height: var(--zk-font-line-height-sm); font-weight: var(--zk-font-weight-normal); color: var(--zk-text-neutral-soft); text-decoration: none; }
+.zk-breadcrumb__item .zk-icon { color: var(--zk-icon-neutral-soft); }
+a.zk-breadcrumb__item:hover { color: var(--zk-text-neutral-strongest); }
+a.zk-breadcrumb__item:hover .zk-icon { color: var(--zk-icon-neutral-strongest); }
+a.zk-breadcrumb__item:focus-visible { outline: none; background: var(--zk-background-neutral-extra-subtle); box-shadow: var(--zk-focus-ring-neutral); }
+.zk-breadcrumb__item[data-current] { font-weight: var(--zk-font-weight-medium); color: var(--zk-text-neutral-strongest); }
+.zk-breadcrumb__item[data-current] .zk-icon { color: var(--zk-icon-neutral-strongest); }
+.zk-breadcrumb__ellipsis-wrap { position: relative; display: inline-flex; }
+.zk-breadcrumb__ellipsis { display: inline-flex; padding: var(--zk-padding-3xs); border: 0; border-radius: var(--zk-radius-sm); background: transparent; color: var(--zk-icon-neutral-soft); cursor: pointer; }
+.zk-breadcrumb__ellipsis:hover, .zk-breadcrumb__ellipsis[data-open] { background: var(--zk-background-neutral-subtlest); color: var(--zk-icon-neutral-strongest); }
+.zk-breadcrumb__ellipsis:focus-visible { outline: none; background: var(--zk-background-neutral-extra-subtle); box-shadow: var(--zk-focus-ring-neutral); }
+.zk-breadcrumb__menu { position: absolute; top: calc(100% + var(--zk-gap-2xs)); left: 0; z-index: 10; }

@@ -32,7 +32,7 @@ export function FormPage() {
           {saved && <Alert status="success" title="Invitation sent" description="Camille Leroy will receive the email in a few minutes." fullWidth onClose={() => setSaved(false)} />}
 
           <PageSection title="Identity" description="How this person appears to the rest of the team.">
-            <div className="rv-form-fields">
+            <div className="zk-form-fields">
               <Input id="name" label="Full name" required icon="User" placeholder="First and last name" value={name} onChange={(e) => setName(e.target.value)} status={errors.name ? 'error' : 'default'} hint={errors.name ?? 'As shown on the profile and in mentions.'} />
               <Input id="title" label="Job title" optional icon="Briefcase" placeholder="Product designer" />
               <Input id="email" label="Work email" required icon="Envelope" placeholder="name@company.com" value={email} onChange={(e) => setEmail(e.target.value)} status={errors.email ? 'error' : 'default'} hint={errors.email ?? 'The invitation is sent to this address.'} />
@@ -41,7 +41,7 @@ export function FormPage() {
           </PageSection>
 
           <PageSection title="Role and access" description="What this person can see and do. Admins can change it at any time from the member list.">
-            <div className="rv-form-fields">
+            <div className="zk-form-fields">
               <Select id="role" label="Role" required icon="Key" defaultValue="editor" hint="Editors can create and change content; viewers only read." options={[{ value: 'admin', label: 'Admin', description: 'Full access, billing included' }, { value: 'editor', label: 'Editor', description: 'Create and edit content' }, { value: 'viewer', label: 'Viewer', description: 'Read only' }]} />
               <Select id="team" label="Team" optional icon="Users" placeholder="Choose a team" options={[{ value: 'design', label: 'Design' }, { value: 'product', label: 'Product' }, { value: 'eng', label: 'Engineering' }]} />
             </div>
@@ -65,7 +65,7 @@ export function FormPage() {
 
           <PageSection title="Invitation" description="A short note goes with the invitation email.">
             <Input id="note" label="Message" optional icon={null} placeholder="Welcome to the team!" fullWidth hint="Up to 200 characters." className="form__message" />
-            <div className="rv-form-actions">
+            <div className="zk-form-actions">
               <Button htmlType="submit" label="Send invitation" iconLeft="Envelope" />
               <Button label="Cancel" variant="stroke" />
             </div>

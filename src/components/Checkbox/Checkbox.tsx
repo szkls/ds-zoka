@@ -23,13 +23,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   const inner = useRef<HTMLInputElement | null>(null);
   useEffect(() => { if (inner.current) inner.current.indeterminate = checked === 'indeterminate'; }, [checked]);
   return (
-    <label className={['rv-checkbox', className ?? ''].join(' ').trim()} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} htmlFor={inputId}>
-      <span className="rv-checkbox__hit">
+    <label className={['zk-checkbox', className ?? ''].join(' ').trim()} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} htmlFor={inputId}>
+      <span className="zk-checkbox__hit">
         <input
           ref={(el) => { inner.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el; }}
           id={inputId}
           type="checkbox"
-          className="rv-checkbox__input"
+          className="zk-checkbox__input"
           checked={checked === undefined ? undefined : checked === true}
           aria-checked={checked === 'indeterminate' ? 'mixed' : undefined}
           aria-readonly={readOnly || undefined}
@@ -37,14 +37,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           onChange={readOnly ? (e) => e.preventDefault() : onChange}
           {...rest}
         />
-        <span className="rv-checkbox__box" aria-hidden="true">
-          <Icon name={checked === 'indeterminate' ? 'Minus' : 'Check'} size={10} strokeWidth={1.5} className="rv-checkbox__icon" />
+        <span className="zk-checkbox__box" aria-hidden="true">
+          <Icon name={checked === 'indeterminate' ? 'Minus' : 'Check'} size={10} strokeWidth={1.5} className="zk-checkbox__icon" />
         </span>
       </span>
       {(label || description) && (
-        <span className="rv-checkbox__text">
-          {label && <span className="rv-checkbox__label">{label}</span>}
-          {description && <span className="rv-checkbox__description">{description}</span>}
+        <span className="zk-checkbox__text">
+          {label && <span className="zk-checkbox__label">{label}</span>}
+          {description && <span className="zk-checkbox__description">{description}</span>}
         </span>
       )}
     </label>
@@ -63,9 +63,9 @@ export interface CheckboxGroupProps {
 /** Checkbox group — Figma "Checkbox group": label sm/medium, options gap/md, vertical or horizontal. */
 export function CheckboxGroup({ label, orientation = 'vertical', children, className }: CheckboxGroupProps) {
   return (
-    <fieldset className={['rv-checkbox-group', className ?? ''].join(' ').trim()} data-orientation={orientation}>
-      {label && <legend className="rv-checkbox-group__label">{label}</legend>}
-      <div className="rv-checkbox-group__options">{children}</div>
+    <fieldset className={['zk-checkbox-group', className ?? ''].join(' ').trim()} data-orientation={orientation}>
+      {label && <legend className="zk-checkbox-group__label">{label}</legend>}
+      <div className="zk-checkbox-group__options">{children}</div>
     </fieldset>
   );
 }

@@ -35,35 +35,35 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
  */
 export function Header({ device, brand = 'Brand', logoIcon = 'Hexagon', navigation, navigationValue, onNavigate, onSearch, onNotifications, onMenu, avatarSrc, avatarInitials = 'CL', userName, onProfile, className, ...rest }: HeaderProps) {
   const logo = (
-    <span className="rv-header__logo">
-      <span className="rv-header__mark"><Icon name={logoIcon} size="3xs" weight="medium" /></span>
-      <span className="rv-header__wordmark">{brand}</span>
+    <span className="zk-header__logo">
+      <span className="zk-header__mark"><Icon name={logoIcon} size="3xs" weight="medium" /></span>
+      <span className="zk-header__wordmark">{brand}</span>
     </span>
   );
   return (
-    <header className={['rv-header', className ?? ''].join(' ').trim()} data-device={device} {...rest}>
-      <div className="rv-header__desktop">
-        <div className="rv-header__left">
+    <header className={['zk-header', className ?? ''].join(' ').trim()} data-device={device} {...rest}>
+      <div className="zk-header__desktop">
+        <div className="zk-header__left">
           {logo}
-          {navigation && <Tabs items={navigation} type="line" size="md" value={navigationValue} onChange={onNavigate} label="Main navigation" className="rv-header__nav" />}
+          {navigation && <Tabs items={navigation} type="line" size="md" value={navigationValue} onChange={onNavigate} label="Main navigation" className="zk-header__nav" />}
         </div>
-        <div className="rv-header__right">
-          <Button icon="MagnifyingGlass" label="Search" type="brand" variant="ghost" size="md" onClick={onSearch} className="rv-header__iconbtn" />
-          <Button icon="Bell" label="Notifications" type="brand" variant="ghost" size="md" onClick={onNotifications} className="rv-header__iconbtn" />
-          <button type="button" className="rv-header__profile" onClick={onProfile} aria-label={userName ? `${userName} — account menu` : 'Account menu'}>
+        <div className="zk-header__right">
+          <Button icon="MagnifyingGlass" label="Search" type="brand" variant="ghost" size="md" onClick={onSearch} className="zk-header__iconbtn" />
+          <Button icon="Bell" label="Notifications" type="brand" variant="ghost" size="md" onClick={onNotifications} className="zk-header__iconbtn" />
+          <button type="button" className="zk-header__profile" onClick={onProfile} aria-label={userName ? `${userName} — account menu` : 'Account menu'}>
             <Avatar type={avatarSrc ? 'image' : 'initials'} src={avatarSrc} initials={avatarInitials} size="md" alt={userName} />
-            <Icon name="CaretDown" size="3xs" weight="medium" className="rv-header__chevron" />
+            <Icon name="CaretDown" size="3xs" weight="medium" className="zk-header__chevron" />
           </button>
         </div>
       </div>
-      <div className="rv-header__mobile">
-        <Button icon="List" label="Menu" type="brand" variant="ghost" size="md" onClick={onMenu} className="rv-header__iconbtn" />
+      <div className="zk-header__mobile">
+        <Button icon="List" label="Menu" type="brand" variant="ghost" size="md" onClick={onMenu} className="zk-header__iconbtn" />
         {logo}
-        <button type="button" className="rv-header__profile" onClick={onProfile} aria-label={userName ? `${userName} — account menu` : 'Account menu'}>
+        <button type="button" className="zk-header__profile" onClick={onProfile} aria-label={userName ? `${userName} — account menu` : 'Account menu'}>
           <Avatar type={avatarSrc ? 'image' : 'initials'} src={avatarSrc} initials={avatarInitials} size="md" alt={userName} />
         </button>
       </div>
-      <span className="rv-header__rule" aria-hidden="true" />
+      <span className="zk-header__rule" aria-hidden="true" />
     </header>
   );
 }

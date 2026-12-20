@@ -24,7 +24,7 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'fill' | '
   label?: string;
 }
 
-const sizeCss = (s: SizeToken | number) => (typeof s === 'number' ? `${s}px` : `var(--rv-size-${s})`);
+const sizeCss = (s: SizeToken | number) => (typeof s === 'number' ? `${s}px` : `var(--zk-size-${s})`);
 
 /**
  * Icon — stroke-based SVG mirrored from the Figma icon set (32×32 viewBox).
@@ -42,7 +42,7 @@ export function Icon({ name, size = '3xs', weight = 'regular', strokeWidth, fill
       role={label ? 'img' : undefined}
       aria-hidden={label ? undefined : true}
       aria-label={label}
-      className="rv-icon"
+      className="zk-icon"
       data-icon={name}
       style={s}
       {...rest}

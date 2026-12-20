@@ -31,13 +31,13 @@ export function Avatar({ type = 'image', size = 'xs', status = 'none', initials 
   const kind = type === 'image' && !src ? (initials ? 'initials' : 'icon') : type;
   const iconPx = { xs: 12, sm: 12, md: 16, lg: 20, xl: 24 }[size];
   return (
-    <span className={['rv-avatar', className ?? ''].join(' ').trim()} data-size={size} data-type={kind} data-status={status} role="img" aria-label={[alt, status !== 'none' ? statusLabel[status] : ''].filter(Boolean).join(', ') || undefined} {...rest}>
-      {kind === 'image' && <img className="rv-avatar__image" src={src} alt="" />}
-      {kind === 'icon' && <Icon name={icon} size={iconPx} weight="medium" className="rv-avatar__icon" />}
-      {kind === 'initials' && <span className="rv-avatar__initials">{initials}</span>}
+    <span className={['zk-avatar', className ?? ''].join(' ').trim()} data-size={size} data-type={kind} data-status={status} role="img" aria-label={[alt, status !== 'none' ? statusLabel[status] : ''].filter(Boolean).join(', ') || undefined} {...rest}>
+      {kind === 'image' && <img className="zk-avatar__image" src={src} alt="" />}
+      {kind === 'icon' && <Icon name={icon} size={iconPx} weight="medium" className="zk-avatar__icon" />}
+      {kind === 'initials' && <span className="zk-avatar__initials">{initials}</span>}
       {status !== 'none' && (
-        <span className="rv-avatar__dot" aria-hidden="true">
-          <span className="rv-avatar__dot-inner">{status === 'do-not-disturb' && <span className="rv-avatar__dot-bar" />}</span>
+        <span className="zk-avatar__dot" aria-hidden="true">
+          <span className="zk-avatar__dot-inner">{status === 'do-not-disturb' && <span className="zk-avatar__dot-bar" />}</span>
         </span>
       )}
     </span>

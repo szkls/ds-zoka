@@ -36,9 +36,9 @@ AGENTS.md                rules for building screens with the system
 
 ## Figma ↔ code mapping
 
-- **Variables** → CSS custom properties, one block per collection and mode (`:root`, `[data-theme="dark"]`, `[data-brand="sylva"]`, `[data-device="mobile"]`). Aliases stay aliases (`var(--rv-brand-color-base)`), so a brand or theme switch cascades exactly like in Figma.
-- **Text styles** `{size}/{weight}` → `.rv-text-{size}-{weight}` classes.
-- **Effect styles** → `--rv-shadow-*`, `--rv-focus-ring-*` box-shadows.
+- **Variables** → CSS custom properties, one block per collection and mode (`:root`, `[data-theme="dark"]`, `[data-brand="sylva"]`, `[data-device="mobile"]`). Aliases stay aliases (`var(--zk-brand-color-base)`), so a brand or theme switch cascades exactly like in Figma.
+- **Text styles** `{size}/{weight}` → `.zk-text-{size}-{weight}` classes.
+- **Effect styles** → `--zk-shadow-*`, `--zk-focus-ring-*` box-shadows.
 - **Components** → one React component per Figma component set; Figma variant properties become props (`type`, `variant` for Figma *style*, `size`, `status`…); `state` is handled by CSS (`:hover`, `:focus-visible`, `:disabled`).
 - **Icons** → stroke SVG paths exported from the Figma icon set (Phosphor); `strokeWidth` follows the 1.2 / 1.5 rule.
 

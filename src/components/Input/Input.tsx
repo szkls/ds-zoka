@@ -56,29 +56,29 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const nativeType = type === 'password' && !reveal ? 'password' : type === 'phone' ? 'tel' : type === 'website' ? 'url' : type === 'search' ? 'search' : type === 'amount' ? 'text' : 'text';
   const defaultPlaceholder: Record<InputType, string> = { basic: 'Placeholder', phone: '(555) 000-0000', website: 'www.example.com', amount: '0.00', search: 'Search…', password: '••••••••••', 'share-link': 'www.example.com/share' };
   return (
-    <div className={['rv-input', fullWidth ? 'rv-input--full' : '', className ?? ''].join(' ').trim()} data-type={type} data-status={status} data-disabled={disabled || undefined}>
+    <div className={['zk-input', fullWidth ? 'zk-input--full' : '', className ?? ''].join(' ').trim()} data-type={type} data-status={status} data-disabled={disabled || undefined}>
       {label && (
         <Label htmlFor={inputId} required={required} optional={optional} info={labelInfo} disabled={disabled}>
           {label}
         </Label>
       )}
-      <div className="rv-input__field">
+      <div className="zk-input__field">
         {type === 'phone' && (
-          <span className="rv-input__addon rv-input__addon--leading">
+          <span className="zk-input__addon zk-input__addon--leading">
             <Icon name="Globe" size="3xs" weight="medium" />
             <span>{countryCode}</span>
             <Icon name="CaretDown" size="3xs" weight="medium" />
           </span>
         )}
-        {type === 'website' && <span className="rv-input__addon rv-input__addon--leading">{prefix}</span>}
-        <span className="rv-input__content">
-          {leadingIcon && <Icon name={leadingIcon} size="3xs" weight="medium" className="rv-input__icon" />}
-          {type === 'amount' && <span className="rv-input__currency">{currencySymbol}</span>}
+        {type === 'website' && <span className="zk-input__addon zk-input__addon--leading">{prefix}</span>}
+        <span className="zk-input__content">
+          {leadingIcon && <Icon name={leadingIcon} size="3xs" weight="medium" className="zk-input__icon" />}
+          {type === 'amount' && <span className="zk-input__currency">{currencySymbol}</span>}
           <input
             ref={ref}
             id={inputId}
             type={nativeType}
-            className="rv-input__control"
+            className="zk-input__control"
             placeholder={placeholder ?? defaultPlaceholder[type]}
             disabled={disabled}
             aria-invalid={status === 'error' || undefined}
@@ -86,22 +86,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             inputMode={type === 'amount' ? 'decimal' : undefined}
             {...rest}
           />
-          {type === 'basic' && info && <Icon name="Info" size="3xs" weight="medium" className="rv-input__icon rv-input__info" />}
-          {type === 'search' && <span className="rv-input__shortcut">{shortcut}</span>}
+          {type === 'basic' && info && <Icon name="Info" size="3xs" weight="medium" className="zk-input__icon zk-input__info" />}
+          {type === 'search' && <span className="zk-input__shortcut">{shortcut}</span>}
           {type === 'password' && (
-            <button type="button" className="rv-input__toggle" aria-label={reveal ? 'Hide password' : 'Show password'} onClick={() => setReveal((v) => !v)} disabled={disabled}>
+            <button type="button" className="zk-input__toggle" aria-label={reveal ? 'Hide password' : 'Show password'} onClick={() => setReveal((v) => !v)} disabled={disabled}>
               <Icon name={reveal ? 'EyeSlash' : 'Eye'} size="3xs" weight="medium" />
             </button>
           )}
         </span>
         {type === 'amount' && (
-          <span className="rv-input__addon rv-input__addon--trailing">
+          <span className="zk-input__addon zk-input__addon--trailing">
             <span>{currencyCode}</span>
             <Icon name="CaretDown" size="3xs" weight="medium" />
           </span>
         )}
         {type === 'share-link' && (
-          <button type="button" className="rv-input__addon rv-input__addon--trailing rv-input__copy" aria-label="Copy link" onClick={onCopy} disabled={disabled}>
+          <button type="button" className="zk-input__addon zk-input__addon--trailing zk-input__copy" aria-label="Copy link" onClick={onCopy} disabled={disabled}>
             <Icon name="Copy" size="3xs" weight="medium" />
           </button>
         )}

@@ -24,20 +24,20 @@ export function AvatarGroup({ items, size = 'xs', counter, max = 4, onAdd, class
   const counterText = counter === false ? null : counter ?? (rest_ > 0 ? `+${rest_}` : null);
   const addIcon = { xs: '4xs', sm: '4xs', md: '3xs', lg: '2xs', xl: 'xs' } as const;
   return (
-    <span className={['rv-avatar-group', className ?? ''].join(' ').trim()} data-size={size} {...rest}>
+    <span className={['zk-avatar-group', className ?? ''].join(' ').trim()} data-size={size} {...rest}>
       {shown.map((it, i) => (
-        <span key={i} className="rv-avatar-group__item">
+        <span key={i} className="zk-avatar-group__item">
           <Avatar type={it.src ? 'image' : 'initials'} src={it.src} initials={it.initials} size={size} alt={it.name} />
         </span>
       ))}
       {counterText && (
-        <span className="rv-avatar-group__item">
-          <span className="rv-avatar-group__counter">{counterText}</span>
+        <span className="zk-avatar-group__item">
+          <span className="zk-avatar-group__counter">{counterText}</span>
         </span>
       )}
       {onAdd && (
-        <span className="rv-avatar-group__item">
-          <button type="button" className="rv-avatar-group__add" aria-label="Add" onClick={onAdd}>
+        <span className="zk-avatar-group__item">
+          <button type="button" className="zk-avatar-group__add" aria-label="Add" onClick={onAdd}>
             <Icon name="Plus" size={addIcon[size]} weight="medium" />
           </button>
         </span>
