@@ -1,6 +1,6 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Icon, type IconName } from '../../icons/Icon';
-import { Label } from './Label';
+import { Label, type LabelLink } from './Label';
 import { Hint } from './Hint';
 import './Input.css';
 
@@ -16,6 +16,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   optional?: boolean | string;
   /** Label `show-info` */
   labelInfo?: boolean;
+  /** Label `show-link` + `link` — one text link at the right end of the label row ("Forgot password?") */
+  labelLink?: LabelLink;
   /** Figma `show-hint` + Hint text */
   hint?: ReactNode;
   /** Figma `status` — "error" turns the border red and the hint into an error message */
@@ -40,11 +42,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 /**
- * Input — Figma "Input" (page ↳ Text input). Label above, field (size/xl, radius/md, border/neutral/base), Hint under.
+ * Input — Figma "Input" (page ↳ Text input). Label above, field (size/xl, radius/lg, border/neutral/subtler, shadow/xs), Hint under.
  * States: placeholder / hover / focus (focus-ring/neutral, border strongest) / filled / disabled; status error.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { type = 'basic', label, required, optional, labelInfo, hint, status = 'default', icon, info, countryCode = '+1', prefix = 'https://', currencySymbol = '$', currencyCode = 'USD', shortcut = '⌘K', onCopy, fullWidth, className, id, disabled, placeholder, ...rest },
+  { type = 'basic', label, required, optional, labelInfo, labelLink, hint, status = 'default', icon, info, countryCode = '+1', prefix = 'https://', currencySymbol = '$', currencyCode = 'USD', shortcut = '⌘K', onCopy, fullWidth, className, id, disabled, placeholder, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -58,7 +60,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={['zk-input', fullWidth ? 'zk-input--full' : '', className ?? ''].join(' ').trim()} data-type={type} data-status={status} data-disabled={disabled || undefined}>
       {label && (
-        <Label htmlFor={inputId} required={required} optional={optional} info={labelInfo} disabled={disabled}>
+        <Label htmlFor={inputId} required={required} optional={optional} info={labelInfo} link={labelLink} disabled={disabled}>
           {label}
         </Label>
       )}

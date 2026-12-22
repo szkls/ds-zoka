@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Accordion, AccordionBlock, Alert, Avatar, AvatarGroup, AvatarUser, Badge, Banner, Breadcrumb, Button, Checkbox, CheckboxGroup,
+  Accordion, AccordionBlock, Alert, Avatar, AvatarGroup, AvatarUser, Badge, Banner, Breadcrumb, Button, Checkbox, CheckboxGroup, Switch,
   Dropdown, DropdownDivider, DropdownFooter, DropdownItem, DropdownSearch, DropdownSectionLabel, DropdownUser, Header, Hint, Input, Label,
   Radio, RadioGroup, Select, Tabs,
 } from '../index';
@@ -66,11 +66,17 @@ export function Demo() {
           <Row><Alert title="Payment failed" description="Your card was declined. Update your payment method to keep your plan." status="error" actions={[{ label: 'Update card' }]} onClose={() => {}} /></Row>
           <Row><Alert title="Draft saved" description="You can come back to it from the Drafts tab." status="success" filled={false} actions={[{ label: 'Open drafts' }]} onClose={() => {}} /></Row>
           <Row><Alert title="Plan expires in 3 days" description="Renew now to avoid an interruption." status="warning" /><Alert title="New version available" status="information" filled={false} onClose={() => {}} /></Row>
+          <Row><Alert title="Your trial ends in 3 days" status="warning" compact actions={[{ label: 'Upgrade' }]} onClose={() => {}} /><Alert title="Export ready" status="success" compact filled={false} actions={[{ label: 'Download' }]} onClose={() => {}} /></Row>
         </Section>
 
         <Section title="Banner">
           <Row><Banner title="Verify your email" description="Confirm your address before Friday to keep your account active." status="warning" action={{ label: 'Resend email' }} onClose={() => {}} /></Row>
           <Row><Banner title="Service degraded" description="Some requests may fail. We are on it." status="error" action={{ label: 'See status page' }} /></Row>
+        </Section>
+
+        <Section title="Switch">
+          <Row><Switch label="Switch label" /><Switch label="On" defaultChecked /><Switch label="Disabled" disabled /><Switch label="Disabled on" disabled defaultChecked /></Row>
+          <Row><Switch label="Email notifications" description="A summary every Monday." defaultChecked /><Switch aria-label="Dark mode" /></Row>
         </Section>
 
         <Section title="Checkbox">
@@ -85,6 +91,7 @@ export function Demo() {
 
         <Section title="Text input">
           <Row><Input label="Label" required optional labelInfo hint="Insert hint here." /><Input label="Email" type="basic" icon="Envelope" status="error" hint="Enter a valid email address." defaultValue="camille@" /><Input label="Disabled" disabled hint="Insert hint here." /></Row>
+          <Row><Input label="Password" type="password" required labelLink={{ label: 'Forgot password?', href: '#' }} hint="At least 8 characters." /></Row>
           <Row><Input label="Phone" type="phone" /><Input label="Website" type="website" /><Input label="Amount" type="amount" /></Row>
           <Row><Input label="Search" type="search" /><Input label="Password" type="password" defaultValue="hunter2hunter2" /><Input label="Share link" type="share-link" defaultValue="www.example.com/share" readOnly /></Row>
           <Row><Label required>Standalone label</Label><Hint>Default hint</Hint><Hint status="error">Error hint</Hint></Row>
@@ -153,6 +160,7 @@ export function Demo() {
         <Section title="Tabs">
           <Row><Tabs items={nav} type="line" size="sm" defaultValue="overview" /></Row>
           <Row><Tabs items={[...nav.slice(0, 3), { id: 'billing', label: 'Billing', badge: '3' }, { id: 'off', label: 'Disabled', disabled: true }]} type="line" size="md" defaultValue="overview" /></Row>
+          <Row><Tabs items={[{ id: 'all', label: 'All', badge: '128' }, { id: 'paid', label: 'Paid', badge: '12' }, { id: 'failed', label: 'Failed', badge: '2' }]} type="line" size="sm" defaultValue="all" /></Row>
           <Row><Tabs items={nav} type="segmented" size="sm" defaultValue="overview" /><Tabs items={nav} type="segmented" size="md" defaultValue="activity" /></Row>
         </Section>
 

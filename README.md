@@ -1,6 +1,6 @@
 # ds-zoka
 
-React + TypeScript design system mirrored **1:1 from the Figma file "Marque blanche - Multibrand"**: design tokens (colour, typography, layout, effects, with Light/Dark × Boreal/Sylva × Desktop/Mobile modes), 14 components with every Figma variant and state, the icon set, and the usage guidelines written on the Figma documentation boards.
+React + TypeScript design system mirrored **1:1 from the Figma file "Marque blanche - Multibrand"**: design tokens (colour, typography, layout, effects, with Light/Dark × Boreal/Sylva × Desktop/Mobile modes), 15 components with every Figma variant and state, the icon set, and the usage guidelines written on the Figma documentation boards.
 
 Built so that an agent (see `AGENTS.md` and `registry.json`) can pick components and guidelines to assemble screens.
 
@@ -44,6 +44,6 @@ AGENTS.md                rules for building screens with the system
 
 ## Known gaps (also written on the Figma boards)
 
-- No Link, Switch, Toast, Textarea, Modal yet — the components that reference them (Alert/Banner action, Dropdown) use a ghost Button for now.
+- No Link, Toast, Textarea, Modal yet — the components that reference them (Alert/Banner action, Dropdown) use a ghost Button for now.
 - Avatar out-of-office uses the primitive `colors/pink/500` (no semantic token yet); accordion icons are 14 px (no size token); checkbox check is 10 px; radio dot 6 px — all fixed values as in Figma.
 - Static-black / static-white Button focus variants have no ring in Figma; the code uses `focus-ring/neutral`.

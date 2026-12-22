@@ -35,7 +35,7 @@ import { Checkbox, CheckboxGroup } from 'ds-zoka'
 
 Use the Checkbox when the user can select several options in a list, or to turn a single standalone option on or off, such as accepting the terms or receiving a newsletter. Each box is independent: ticking one never changes the others. The indeterminate state is only for a parent box whose children are partly selected, such as a “Select all” row.
 
-When exactly one option must be chosen, use the Radio button for 2 to 7 options, or the Select beyond. A setting that applies immediately, without a form to submit, calls for a switch, which this library does not have yet.
+When exactly one option must be chosen, use the Radio button for 2 to 7 options, or the Select beyond. A setting that applies immediately, without a form to submit, calls for the Switch.
 
 ## Orientation
 

@@ -10,7 +10,7 @@
     },
     "Icon": {"size": "size/3xs", "strokeWeight": 1.5, "format": "Stroke Regular"},
     "Label": {"style": "sm/medium"},
-    "Badge": "Badge status=information size=sm (hidden by default, after the label)",
+    "Badge": "Badge size=sm (hidden by default, after the label): status=information when selected, status=neutral when not selected",
     "Indicator": {"onlyFor": "line", "position": "absolute, bottom, full width of the item", "height": "border/sm", "fill": "border/brand/base", "disabledFill": "border/neutral/soft", "visible": "selected only"},
     "colors": {
       "default": {"text": "text/neutral/soft", "icon": "icon/neutral/soft"},

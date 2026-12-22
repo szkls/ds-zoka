@@ -68,7 +68,7 @@
       "docs": "docs/components/badge.md",
       "props": {
         "label": "ReactNode (one or two words)",
-        "status": "\"information\" | \"success\" | \"warning\" | \"error\" = \"information\"",
+        "status": "\"information\" | \"success\" | \"warning\" | \"error\" | \"neutral\" = \"information\"",
         "size": "\"sm\" | \"md\" | \"lg\" = \"sm\"",
         "showIcon": "boolean = true",
         "icon": "IconName (override)"
@@ -92,7 +92,8 @@
         "title": "ReactNode",
         "description": "ReactNode",
         "status": "Status = \"information\"",
-        "filled": "boolean = true (false: white + border + shadow/xs)",
+        "filled": "boolean = true (false: white + border + shadow/xs, icon in a tinted tile)",
+        "compact": "boolean = false (one line: icon, title, actions, close; no description)",
         "showIcon": "boolean = true",
         "actions": "{ label, onClick }[] (ghost xs buttons)",
         "onClose": "() => void (shows the X)",
@@ -153,6 +154,29 @@
       "note": null
     },
     {
+      "name": "Switch",
+      "figma": "Switch",
+      "figmaPage": "↳ Switch",
+      "exports": [
+        "Switch"
+      ],
+      "import": "import { Switch } from 'ds-zoka'",
+      "path": "src/components/Switch/",
+      "spec": "tokens/figma/components/switch.json",
+      "docs": "docs/components/switch.md",
+      "props": {
+        "label": "ReactNode",
+        "description": "ReactNode",
+        "checked": "boolean",
+        "defaultChecked": "boolean",
+        "disabled": "boolean",
+        "onChange": "ChangeEventHandler (applies at once, no submit)"
+      },
+      "example": "<Switch label=\"Email notifications\" description=\"A summary every Monday\" defaultChecked onChange={toggle} />",
+      "whenToUse": "Use the Switch to turn a single setting on or off when the change applies at once, without a form to submit: notifications, dark mode, a feature to enable. The label names the setting; the switch shows its state.",
+      "note": null
+    },
+    {
       "name": "Radio button",
       "figma": "Radio button",
       "figmaPage": "↳ Radio button",
@@ -197,6 +221,7 @@
         "required": "boolean (brand *)",
         "optional": "boolean | string (\"(Optional)\")",
         "labelInfo": "boolean",
+        "labelLink": "{ label, href?, onClick? } (text link at the right end of the label row)",
         "hint": "ReactNode",
         "status": "\"default\" | \"error\"",
         "icon": "IconName | null (basic type)",
@@ -379,7 +404,7 @@
       "spec": "tokens/figma/components/tabs.json",
       "docs": "docs/components/tabs.md",
       "props": {
-        "items": "{ id, label, icon?: IconName | null, badge?, disabled? }[]",
+        "items": "{ id, label, icon?: IconName | null, badge? (neutral when the tab is not selected), disabled? }[]",
         "type": "\"line\" | \"segmented\" = \"line\"",
         "size": "\"sm\" | \"md\" = \"sm\"",
         "value": "string",

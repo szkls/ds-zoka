@@ -1,11 +1,13 @@
 {
   "Label": {
-    "props": {"label": "Label", "show-required": true, "show-optional": true, "optional": "(Optional)", "show-info": true, "state": ["default", "disabled"]},
+    "props": {"label": "Label", "show-required": true, "show-optional": true, "optional": "(Optional)", "show-info": true, "show-link": false, "link": "Forgot password?", "state": ["default", "disabled"]},
     "root": {"layout": "HORIZONTAL", "gap": "gap/2xs", "align": "MIN/CENTER"},
     "Label": {"style": "sm/medium", "color": "text/neutral/strongest", "disabled": "text/neutral/subtler"},
     "Required": {"text": "*", "style": "sm/medium", "color": "text/brand/base", "disabled": "text/neutral/subtler"},
     "Optional": {"style": "sm/regular", "color": "text/neutral/soft", "disabled": "text/neutral/subtler"},
-    "Info": {"icon": "Info (Stroke, Fill)", "size": "size/3xs", "color": "icon/neutral/subtler", "disabled": "icon/neutral/subtlest"}
+    "Info": {"icon": "Info (Stroke, Fill)", "size": "size/3xs", "color": "icon/neutral/subtler", "disabled": "icon/neutral/subtlest"},
+    "Spacer": {"grow": 1, "visibleWith": "show-link"},
+    "Link": {"style": "xs/medium", "color": "text/brand/base", "disabled": "text/neutral/subtler", "decoration": "underline", "visibleWith": "show-link", "note": "right end of the label row; the Label instance fills the Input width"}
   },
   "Hint": {
     "props": {"hint": "Insert hint here.", "show-icon": true, "status": ["default", "error", "disabled"]},
@@ -16,7 +18,7 @@
   "Input": {
     "props": {"show-label": true, "show-hint": true, "value": "Placeholder", "show-icon": true, "icon": "User", "show-info": false, "phone-number": "(555) 000-0000", "url": "www.example.com", "amount": "0.00", "search-query": "Search…", "password": "••••••••••", "share-url": "www.example.com/share", "type": ["basic", "phone", "website", "amount", "search", "password", "share-link"], "state": ["placeholder", "hover", "focus", "filled", "disabled"], "status": ["default", "error"]},
     "root": {"layout": "VERTICAL", "gap": "gap/sm (8, updated 2026-11-06)", "width": 320, "children": ["Label", "Field", "Hint"]},
-    "Field": {"layout": "HORIZONTAL", "height": "size/xl", "fill": "background/neutral/extra-subtle", "stroke": "border/neutral/soft (300, updated 2026-11-06; focus keeps strongest)", "sw": 1, "radius": "radius/md", "fillW": true,
+    "Field": {"layout": "HORIZONTAL", "height": "size/xl", "fill": "background/neutral/extra-subtle", "stroke": "border/neutral/subtler (updated 2026-12-22; focus keeps strongest)", "sw": 1, "radius": "radius/lg", "effect": "shadow/xs (focus: focus ring; disabled: none)", "fillW": true,
       "Content": {"pad": "0 padding/md", "gap": "gap/sm", "align": "MIN/CENTER", "fillW": true, "Icon": "size/3xs sw 1.5 icon/neutral/soft", "Value": {"style": "sm/regular", "color": "text/neutral/soft", "fillW": true}, "Info": "size/3xs Info icon/neutral/soft (hidden by default, trailing)"}},
     "states": {
       "placeholder": {},

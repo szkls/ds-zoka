@@ -15,7 +15,8 @@ import { Alert } from 'ds-zoka'
 | `title` | ReactNode |
 | `description` | ReactNode |
 | `status` | Status = "information" |
-| `filled` | boolean = true (false: white + border + shadow/xs) |
+| `filled` | boolean = true (false: white + border + shadow/xs, icon in a tinted tile) |
+| `compact` | boolean = false (one line: icon, title, actions, close; no description) |
 | `showIcon` | boolean = true |
 | `actions` | { label, onClick }[] (ghost xs buttons) |
 | `onClose` | () => void (shows the X) |
@@ -39,6 +40,7 @@ For a message about one field, use the Hint of the Input. For a message that con
 - **Writing** — The title says what happened in a few words; the description says what it means and what to do. The action names the next step (Retry, Update card, Open drafts), never OK or Close.
 - **Placement** — Top of the page content or of the form, under the heading, as wide as its column (Fill). An alert that answers a submit replaces the previous one and receives focus or is announced.
 - **Dismiss** — Show the cross only when the message is not needed to finish the task. A blocking error stays until it is fixed; a success message can go away on its own after a few seconds, or on the cross.
+- **Compact** — Use compact=True for a short message that fits on one line, in a dense screen or above a table. When the user needs an explanation, use the default alert with its description.
 
 ## Do and don’t
 

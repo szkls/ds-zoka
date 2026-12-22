@@ -13,7 +13,7 @@ import { Badge } from 'ds-zoka'
 | Prop | Type / default |
 |---|---|
 | `label` | ReactNode (one or two words) |
-| `status` | "information" \| "success" \| "warning" \| "error" = "information" |
+| `status` | "information" \| "success" \| "warning" \| "error" \| "neutral" = "information" |
 | `size` | "sm" \| "md" \| "lg" = "sm" |
 | `showIcon` | boolean = true |
 | `icon` | IconName (override) |

@@ -9,7 +9,7 @@ export interface TabItem {
   label: ReactNode;
   /** Figma `show-icon` + `icon` (default SquaresFour) */
   icon?: IconName | null;
-  /** Figma `show-badge` — Badge information sm after the label */
+  /** Figma `show-badge` — Badge sm after the label: information when selected, neutral otherwise */
   badge?: string;
   disabled?: boolean;
 }
@@ -68,7 +68,7 @@ export function Tabs({ items, type = 'line', size = 'sm', value, defaultValue, o
           >
             {t.icon !== null && <Icon name={t.icon ?? 'SquaresFour'} size="3xs" weight="medium" className="zk-tab__icon" />}
             <span className="zk-tab__label">{t.label}</span>
-            {t.badge && <Badge label={t.badge} status="information" size="sm" showIcon={false} />}
+            {t.badge && <Badge label={t.badge} status={selected ? 'information' : 'neutral'} size="sm" showIcon={false} />}
             {type === 'line' && <span className="zk-tab__indicator" aria-hidden="true" />}
           </button>
         );
