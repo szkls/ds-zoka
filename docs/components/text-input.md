@@ -17,6 +17,7 @@ import { Input, Label, Hint } from 'ds-zoka'
 | `required` | boolean (brand *) |
 | `optional` | boolean \| string ("(Optional)") |
 | `labelInfo` | boolean |
+| `labelLink` | { label, href?, onClick? } (text link at the right end of the label row) |
 | `hint` | ReactNode |
 | `status` | "default" \| "error" |
 | `icon` | IconName \| null (basic type) |
@@ -46,12 +47,13 @@ Use the Input for short, single-line data the user knows and can type: a name, a
 
 For several lines of text, use a textarea, which this library does not have yet. When the answer comes from a short known list, use the Radio button or the Select. For a yes / no value, use the Checkbox. For a date, prefer three separate fields (day, month, year).
 
-## Layout
+## Orientation
 
 - **Label above the field** — The label stays visible while typing and when the form is reviewed. The placeholder only shows an example of the format, or nothing.
 - **Hint under the field** — One short sentence on the format or the purpose of the field. In error, the hint carries the message and says how to fix it.
 - **Width follows the answer** — A postcode field is short, an email field is wider, and only free text takes the full width: the width hints at the expected format.
 - **One column** — Fields stack in a single column, 16 to 24 px apart, with related fields (an address) grouped under a legend.
+- **Link in the label** — One link at most, on the label row, for a short way out tied to the field (Forgot password?). Do not put the main action of the form there, and keep the help text in the Hint.
 
 ## Do and don’t
 

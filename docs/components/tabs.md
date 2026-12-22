@@ -12,7 +12,7 @@ import { Tabs } from 'ds-zoka'
 
 | Prop | Type / default |
 |---|---|
-| `items` | { id, label, icon?: IconName \| null, badge?, disabled? }[] |
+| `items` | { id, label, icon?: IconName \| null, badge? (neutral when the tab is not selected), disabled? }[] |
 | `type` | "line" \| "segmented" = "line" |
 | `size` | "sm" \| "md" = "sm" |
 | `value` | string |

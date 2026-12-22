@@ -31,10 +31,10 @@ Fonts: Boreal uses **Inter**, Sylva uses **Raleway** (load them, e.g. Google Fon
 
 ## 3. Rules when composing a screen
 
-1. **Use components, not raw HTML**, for anything that exists here: Button, Badge, Alert, Banner, Checkbox, Radio, Input, Select, Dropdown, Accordion, Avatar (+ AvatarUser, AvatarGroup), Breadcrumb, Tabs, Header.
+1. **Use components, not raw HTML**, for anything that exists here: Button, Badge, Alert, Banner, Checkbox, Radio, Switch, Input, Select, Dropdown, Accordion, Avatar (+ AvatarUser, AvatarGroup), Breadcrumb, Tabs, Header.
 2. **Use tokens for everything else** (page layout, spacing, custom containers): `var(--zk-padding-lg)`, `var(--zk-gap-md)`, `var(--zk-background-neutral-subtlest)`, `var(--zk-text-neutral-soft)`, `var(--zk-radius-lg)`, `var(--zk-shadow-sm)`, text classes `.zk-text-md-semi-bold`. Never hard-code a colour, size or font.
 3. **Follow the usage rules** in `docs/components/*.md` ("When to use", "Layout" or "Orientation", "Do and don't"). They come from the Figma Utilisation boards. Examples: one filled Button per view; Alert for page feedback, Banner for site-wide, Badge for a state word; Radio for 2–7 options, Select for 6–15; label above the field, hint below.
-4. **Do not override component CSS**. If a composition needs something the system lacks (toast, switch, textarea, link, modal, table…), build it with tokens, mark it clearly as *not in the design system*, and list it in the hand-off so it can be added to Figma first.
+4. **Do not override component CSS**. If a composition needs something the system lacks (toast, textarea, link, modal, table…), build it with tokens, mark it clearly as *not in the design system*, and list it in the hand-off so it can be added to Figma first.
 5. **Icons**: `<Icon name="…" />` only with names from `iconNames`. Icon next to text takes the text colour; stroke 1.2 next to regular text, 1.5 next to medium (`weight` prop).
 6. **Accessibility**: components ship their semantics (labels, roles, focus rings, keyboard). Keep the Label on inputs, give icon-only buttons a `label`, give an Avatar status in words.
 7. **Layout defaults**: desktop frame 1440 × 1024, mobile 390 × 844 (test at 360). Page content padding `padding/3xl` on desktop, `padding/lg` on mobile. Form fields stack in one column, `gap/lg`–`gap/xl` apart.

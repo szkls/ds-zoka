@@ -17,3 +17,5 @@
 .zk-badge[data-status="warning"] .zk-icon { color: var(--zk-icon-system-warning-bold); }
 .zk-badge[data-status="error"] { background: var(--zk-background-system-error-subtler); color: var(--zk-text-system-error-stronger); }
 .zk-badge[data-status="error"] .zk-icon { color: var(--zk-icon-system-error-bold); }
+.zk-badge[data-status="neutral"] { background: var(--zk-background-neutral-subtler); color: var(--zk-text-neutral-base); }
+.zk-badge[data-status="neutral"] .zk-icon { color: var(--zk-icon-neutral-base); }

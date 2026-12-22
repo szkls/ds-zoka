@@ -13,8 +13,10 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   description?: ReactNode;
   /** Figma `status` — default "information" */
   status?: Status;
-  /** Figma `filled` — true: tinted background; false: extra-subtle background + border + shadow/xs */
+  /** Figma `filled` — true: tinted background; false: extra-subtle background + border + shadow/xs, icon in a tinted tile */
   filled?: boolean;
+  /** Figma `compact` — one line: icon, title, actions and close; no description. Default false */
+  compact?: boolean;
   /** Figma `show-icon` — default true */
   showIcon?: boolean;
   /** Override the status icon */
@@ -29,16 +31,18 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 
 /**
  * Alert — Figma "Alert" (page ↳ Alert). Page / section feedback that stays until the user acts or dismisses it.
+ * compact: pad xs xs xs md, gap sm, one line, system subtlest background + subtler border (filled) · filled=false: icon in a size/md tile, radius/md, system subtlest.
  * Root: pad lg, gap md, radius/lg · Icon 20 px icon/system/{status}/bold · Title sm/semi-bold · Description sm/regular text/neutral/base.
  */
-export function Alert({ title, description, status = 'information', filled = true, showIcon = true, icon, actions, onClose, fullWidth, className, ...rest }: AlertProps) {
+export function Alert({ title, description, status = 'information', filled = true, compact = false, showIcon = true, icon, actions, onClose, fullWidth, className, ...rest }: AlertProps) {
+  const iconEl = <Icon name={icon ?? statusIcon[status]} fill={!icon} size="2xs" weight="medium" className="zk-alert__icon" />;
   return (
-    <div className={['zk-alert', fullWidth ? 'zk-alert--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-filled={filled} role={status === 'error' ? 'alert' : 'status'} {...rest}>
-      {showIcon && <Icon name={icon ?? statusIcon[status]} fill={!icon} size="2xs" weight="medium" className="zk-alert__icon" />}
+    <div className={['zk-alert', fullWidth ? 'zk-alert--full' : '', className ?? ''].join(' ').trim()} data-status={status} data-filled={filled} data-compact={compact} role={status === 'error' ? 'alert' : 'status'} {...rest}>
+      {showIcon && (filled || compact ? iconEl : <span className="zk-alert__tile">{iconEl}</span>)}
       <div className="zk-alert__content">
         <div className="zk-alert__text">
           <div className="zk-alert__title">{title}</div>
-          {description && <div className="zk-alert__description">{description}</div>}
+          {description && !compact && <div className="zk-alert__description">{description}</div>}
         </div>
         {actions && actions.length > 0 && (
           <div className="zk-alert__actions">

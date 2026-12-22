@@ -1,0 +1,27 @@
+/* Switch — Figma "Switch" / "_Switch control" (checked × state) */
+.zk-switch { display: inline-flex; align-items: flex-start; gap: var(--zk-gap-sm); cursor: pointer; font-family: var(--zk-font-family-sans), system-ui, sans-serif; color: var(--zk-text-neutral-strongest); }
+.zk-switch[data-disabled] { cursor: not-allowed; }
+.zk-switch__control { position: relative; display: inline-flex; flex-shrink: 0; }
+.zk-switch__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.zk-switch__track {
+  display: inline-flex; align-items: center; justify-content: flex-start;
+  width: var(--zk-size-lg); height: var(--zk-size-2xs); padding: var(--zk-padding-3xs); box-sizing: border-box;
+  border-radius: var(--zk-radius-xl);
+  background: var(--zk-background-neutral-base);
+}
+.zk-switch__thumb { width: var(--zk-size-3xs); height: var(--zk-size-3xs); border-radius: var(--zk-radius-lg); background: var(--zk-background-static-light-base); box-shadow: var(--zk-shadow-xs); }
+/* hover */
+.zk-switch:hover:not([data-disabled]) .zk-switch__track { background: var(--zk-background-neutral-bold); }
+/* checked */
+.zk-switch__input:checked + .zk-switch__track { justify-content: flex-end; background: var(--zk-background-brand-base); }
+.zk-switch:hover:not([data-disabled]) .zk-switch__input:checked + .zk-switch__track { background: var(--zk-background-brand-bold); }
+/* focus */
+.zk-switch__input:focus-visible + .zk-switch__track { box-shadow: var(--zk-focus-ring-brand); }
+/* disabled */
+.zk-switch[data-disabled] .zk-switch__track, .zk-switch[data-disabled] .zk-switch__input:checked + .zk-switch__track { background: var(--zk-background-neutral-soft); }
+.zk-switch[data-disabled] .zk-switch__thumb { box-shadow: none; }
+.zk-switch[data-disabled] .zk-switch__label, .zk-switch[data-disabled] .zk-switch__description { color: var(--zk-text-neutral-subtler); }
+/* text */
+.zk-switch__text { display: flex; flex-direction: column; gap: var(--zk-gap-3xs); }
+.zk-switch__label { font-size: var(--zk-font-size-sm); line-height: var(--zk-font-line-height-sm); font-weight: var(--zk-font-weight-medium); color: var(--zk-text-neutral-strongest); }
+.zk-switch__description { font-size: var(--zk-font-size-sm); line-height: var(--zk-font-line-height-sm); font-weight: var(--zk-font-weight-normal); color: var(--zk-text-neutral-soft); }

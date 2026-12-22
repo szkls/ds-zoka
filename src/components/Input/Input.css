@@ -6,6 +6,10 @@
 .zk-label[data-disabled] { color: var(--zk-text-neutral-subtler); }
 .zk-label[data-disabled] .zk-label__required, .zk-label[data-disabled] .zk-label__optional { color: var(--zk-text-neutral-subtler); }
 .zk-label[data-disabled] .zk-label__info { color: var(--zk-icon-neutral-subtlest); }
+.zk-label-row { display: flex; align-items: center; gap: var(--zk-gap-2xs); width: 100%; }
+.zk-label__link { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--zk-font-family-sans), system-ui, sans-serif; font-size: var(--zk-font-size-xs); line-height: var(--zk-font-line-height-xs); font-weight: var(--zk-font-weight-medium); color: var(--zk-text-brand-base); text-decoration: underline; border-radius: var(--zk-radius-sm); white-space: nowrap; }
+.zk-label__link:focus-visible { outline: none; box-shadow: var(--zk-focus-ring-brand); }
+.zk-label-row[data-disabled] .zk-label__link { color: var(--zk-text-neutral-subtler); cursor: not-allowed; }
 
 .zk-hint { display: flex; align-items: flex-start; gap: var(--zk-gap-2xs); font-family: var(--zk-font-family-sans), system-ui, sans-serif; font-size: var(--zk-font-size-xs); line-height: var(--zk-font-line-height-xs); font-weight: var(--zk-font-weight-normal); color: var(--zk-text-neutral-soft); }
 .zk-hint__icon { color: var(--zk-icon-neutral-soft); }
@@ -17,9 +21,10 @@
 .zk-input { display: flex; flex-direction: column; gap: var(--zk-gap-sm); width: 320px; max-width: 100%; font-family: var(--zk-font-family-sans), system-ui, sans-serif; }
 .zk-input--full { width: 100%; }
 .zk-input__field {
-  --_border: var(--zk-border-neutral-soft);
+  --_border: var(--zk-border-neutral-subtler);
   display: flex; align-items: center; height: var(--zk-size-xl); width: 100%;
-  border-radius: var(--zk-radius-md); background: var(--zk-background-neutral-extra-subtle);
+  border-radius: var(--zk-radius-lg); background: var(--zk-background-neutral-extra-subtle);
+  box-shadow: var(--zk-shadow-xs);
   position: relative; overflow: hidden;
 }
 /* the field border is drawn on top of the addons, as the Figma stroke is (otherwise the addon backgrounds hide it) */

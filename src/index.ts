@@ -2,12 +2,13 @@
 export { Icon, type IconProps, type IconName, type SizeToken } from './icons/Icon';
 export { iconNames } from './icons/paths';
 export { Button, type ButtonProps, type ButtonType, type ButtonStyle, type ButtonSize } from './components/Button/Button';
-export { Badge, type BadgeProps, type BadgeSize } from './components/Badge/Badge';
+export { Badge, type BadgeProps, type BadgeSize, type BadgeStatus } from './components/Badge/Badge';
 export { Alert, type AlertProps, type AlertAction } from './components/Alert/Alert';
 export { Banner, type BannerProps } from './components/Banner/Banner';
 export { Checkbox, CheckboxGroup, type CheckboxProps, type CheckboxGroupProps } from './components/Checkbox/Checkbox';
+export { Switch, type SwitchProps } from './components/Switch/Switch';
 export { Radio, RadioGroup, type RadioProps, type RadioGroupProps } from './components/Radio/Radio';
-export { Label, type LabelProps } from './components/Input/Label';
+export { Label, type LabelProps, type LabelLink } from './components/Input/Label';
 export { Hint, type HintProps } from './components/Input/Hint';
 export { Input, type InputProps, type InputType } from './components/Input/Input';
 export { Select, type SelectProps, type SelectOption } from './components/Select/Select';

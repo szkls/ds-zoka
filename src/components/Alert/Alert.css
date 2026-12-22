@@ -25,3 +25,17 @@
 .zk-alert[data-status="error"] { background: var(--zk-background-system-error-subtler); }
 .zk-alert[data-status="error"] .zk-alert__icon { color: var(--zk-icon-system-error-bold); }
 .zk-alert[data-filled="false"] { background: var(--zk-background-neutral-extra-subtle); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-neutral-subtler), var(--zk-shadow-xs); }
+/* filled=false (not compact): icon in a tinted tile — Figma "Icon tile" size/md, radius/md, background/system/{status}/subtlest */
+.zk-alert__tile { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--zk-size-md); height: var(--zk-size-md); border-radius: var(--zk-radius-md); background: var(--zk-background-system-information-subtlest); }
+.zk-alert[data-status="success"] .zk-alert__tile { background: var(--zk-background-system-success-subtlest); }
+.zk-alert[data-status="warning"] .zk-alert__tile { background: var(--zk-background-system-warning-subtlest); }
+.zk-alert[data-status="error"] .zk-alert__tile { background: var(--zk-background-system-error-subtlest); }
+/* compact=true: a single line */
+.zk-alert[data-compact="true"] { align-items: center; gap: var(--zk-gap-sm); padding: var(--zk-padding-xs) var(--zk-padding-xs) var(--zk-padding-xs) var(--zk-padding-md); }
+.zk-alert[data-compact="true"] .zk-alert__content { flex-direction: row; align-items: center; gap: var(--zk-gap-md); }
+.zk-alert[data-compact="true"] .zk-alert__text { flex: 1 1 auto; min-width: 0; }
+.zk-alert[data-compact="true"] .zk-alert__close { height: auto; }
+.zk-alert[data-compact="true"][data-filled="true"] { background: var(--zk-background-system-information-subtlest); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-system-information-subtler); }
+.zk-alert[data-compact="true"][data-filled="true"][data-status="success"] { background: var(--zk-background-system-success-subtlest); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-system-success-subtler); }
+.zk-alert[data-compact="true"][data-filled="true"][data-status="warning"] { background: var(--zk-background-system-warning-subtlest); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-system-warning-subtler); }
+.zk-alert[data-compact="true"][data-filled="true"][data-status="error"] { background: var(--zk-background-system-error-subtlest); box-shadow: inset 0 0 0 var(--zk-border-xs) var(--zk-border-system-error-subtler); }
